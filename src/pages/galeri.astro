@@ -1,0 +1,277 @@
+---
+import ConsultationBanner from '../components/ConsultationBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
+import PhotoFrame from '../components/PhotoFrame.astro';
+import { galleryItems, type EventCategory } from '../data/portfolio';
+import { site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const categories: readonly ('Semua' | EventCategory)[] = ['Semua', 'Adat', 'Indoor', 'Outdoor'];
+const totalPhotos = galleryItems.length;
+---
+
+<BaseLayout
+	title={`Galeri — ${site.name}`}
+	description={`Galeri dokumentasi acara pernikahan yang dikelola ${site.name} di ${site.city}.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<PageBanner
+			eyebrow="Arsip dokumentasi visual"
+			title="Galeri rangkaian pernikahan."
+			subtitle="Kumpulan momen dari prosesi adat, resepsi gedung indoor, hingga pernikahan di ruang terbuka yang didampingi oleh tim Margolang Organizer."
+			breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Galeri' }]}
+		/>
+
+		<section class="border-b border-hairline bg-paper pb-16 sm:pb-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<!-- Filter kategori progresif & navigasi portofolio -->
+				<div class="flex flex-wrap items-center justify-between gap-4 border-b border-hairline">
+					<div
+						role="group"
+						aria-label="Filter kategori galeri"
+						class="hidden flex-wrap items-center gap-6 sm:gap-8"
+						data-gallery-filters
+					>
+						{
+							categories.map((category, index) => (
+								<button
+									type="button"
+									data-filter={category}
+									aria-pressed={index === 0 ? 'true' : 'false'}
+									class:list={[
+										'type-nav -mb-px inline-flex min-h-[48px] cursor-pointer items-center border-b-2 px-0.5 py-3 transition-all duration-300',
+										index === 0
+											? 'border-ink font-medium text-ink'
+											: 'border-transparent font-normal text-ink-muted hover:text-ink',
+									]}
+								>
+									{category}
+								</button>
+							))
+						}
+					</div>
+
+					<div class="ml-auto flex items-center gap-6 py-3">
+						<p
+							class="type-body-sm text-ink-muted tabular-nums"
+							data-gallery-count
+							aria-live="polite"
+						>
+							{totalPhotos} dokumentasi
+						</p>
+						<a
+							href="/portofolio"
+							class="type-link hidden text-sm sm:inline-flex"
+						>
+							Lihat halaman portofolio &rarr;
+						</a>
+					</div>
+				</div>
+
+				<div class="mt-12 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-gallery-grid>
+					{
+						galleryItems.map((entry, index) => (
+							<figure
+								data-category={entry.category}
+								class="group m-0 flex flex-col"
+							>
+								<PhotoFrame
+									photo={entry.photo}
+									isPreviewSlot={entry.isPreviewSlot}
+									aspectClass="aspect-[4/3]"
+								/>
+								<figcaption class="mt-4 flex flex-1 flex-col justify-between">
+									<div>
+										<div class="flex items-baseline justify-between gap-2">
+											<span class="type-label text-gold-text">{entry.category}</span>
+											<span aria-hidden="true" class="type-caption text-ink-muted tabular-nums">
+												{String(index + 1).padStart(2, '0')}
+											</span>
+										</div>
+										<h2 class="type-small-title mt-1.5 text-ink">
+											{entry.title}
+										</h2>
+										<p class="type-body-sm mt-1.5 text-ink-muted">
+											{entry.photo.caption}
+										</p>
+									</div>
+
+									<div class="mt-4 flex items-center justify-between gap-4 border-t border-hairline pt-3">
+										<a
+											href={`/portofolio/${entry.portfolioSlug}`}
+											class="type-link inline-flex min-h-[36px] items-center text-sm"
+										>
+											Detail acara
+										</a>
+										<button
+											type="button"
+											data-lightbox-trigger
+											data-lightbox-title={entry.title}
+											data-lightbox-caption={entry.photo.caption}
+											data-lightbox-category={entry.category}
+											data-lightbox-src={entry.photo.src?.src ?? ''}
+											data-lightbox-alt={entry.photo.alt}
+											class="type-nav hidden min-h-[36px] cursor-pointer items-center gap-1.5 text-ink-muted transition-colors hover:text-ink"
+										>
+											<span>Perbesar</span>
+											<span aria-hidden="true">&#8599;</span>
+										</button>
+									</div>
+								</figcaption>
+							</figure>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Modal Lightbox Aksesibel (FEAT-010: Escape menutup & fokus kembali ke pemicu) -->
+		<dialog
+			id="galeri-lightbox"
+			aria-labelledby="lightbox-title"
+			class="m-auto w-[min(92vw,52rem)] rounded-none border border-hairline bg-paper p-0 text-ink shadow-2xl backdrop:bg-ink-deep/85"
+		>
+			<div class="flex items-center justify-between border-b border-hairline px-6 py-4 sm:px-8">
+				<div>
+					<p id="lightbox-category" class="type-label text-gold-text"></p>
+					<h2 id="lightbox-title" class="type-small-title text-ink"></h2>
+				</div>
+				<button
+					type="button"
+					data-lightbox-close
+					aria-label="Tutup pratinjau foto"
+					class="type-button inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-none border border-hairline bg-paper px-4 text-ink transition-colors hover:border-ink hover:bg-surface"
+				>
+					Tutup
+				</button>
+			</div>
+			<div class="p-6 sm:p-8">
+				<div
+					id="lightbox-media"
+					class="flex aspect-[4/3] items-center justify-center border border-hairline bg-ink-deep text-center"
+				></div>
+				<p id="lightbox-caption" class="type-body-sm mt-4 text-ink-muted"></p>
+			</div>
+		</dialog>
+
+		<ConsultationBanner />
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<script>
+	const dialog = document.getElementById('galeri-lightbox') as HTMLDialogElement | null;
+	const triggers = document.querySelectorAll<HTMLButtonElement>('[data-lightbox-trigger]');
+	const closeBtn = dialog?.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+	const titleEl = document.getElementById('lightbox-title');
+	const catEl = document.getElementById('lightbox-category');
+	const captionEl = document.getElementById('lightbox-caption');
+	const mediaEl = document.getElementById('lightbox-media');
+	let lastTrigger: HTMLButtonElement | null = null;
+
+	if (dialog && closeBtn && titleEl && catEl && captionEl && mediaEl) {
+		triggers.forEach((trigger) => {
+			trigger.classList.remove('hidden');
+			trigger.classList.add('inline-flex');
+			trigger.addEventListener('click', () => {
+				lastTrigger = trigger;
+				const {
+					lightboxTitle = '',
+					lightboxCaption = '',
+					lightboxCategory = '',
+					lightboxSrc = '',
+					lightboxAlt = '',
+				} = trigger.dataset;
+
+				titleEl.textContent = lightboxTitle;
+				catEl.textContent = lightboxCategory;
+				captionEl.textContent = lightboxCaption;
+				mediaEl.replaceChildren();
+
+				if (lightboxSrc) {
+					const img = document.createElement('img');
+					img.src = lightboxSrc;
+					img.alt = lightboxAlt;
+					img.className = 'h-full w-full object-contain';
+					mediaEl.appendChild(img);
+				} else {
+					const note = document.createElement('p');
+					note.className = 'max-w-sm p-6 text-sm text-paper/80';
+					note.textContent =
+						'Slot pratinjau — foto dokumentasi resmi akan tampil di sini setelah dikonfirmasi tim Margolang Organizer.';
+					mediaEl.appendChild(note);
+				}
+
+				dialog.showModal();
+				closeBtn.focus();
+			});
+		});
+
+		closeBtn.addEventListener('click', () => {
+			dialog.close();
+		});
+
+		dialog.addEventListener('close', () => {
+			lastTrigger?.focus();
+			lastTrigger = null;
+		});
+
+		dialog.addEventListener('click', (event) => {
+			if (event.target === dialog) {
+				dialog.close();
+			}
+		});
+	}
+
+	const filterContainer = document.querySelector('[data-gallery-filters]');
+	const grid = document.querySelector('[data-gallery-grid]');
+	const countEl = document.querySelector('[data-gallery-count]');
+
+	if (filterContainer && grid) {
+		filterContainer.classList.remove('hidden');
+		filterContainer.classList.add('flex');
+		const buttons = filterContainer.querySelectorAll<HTMLButtonElement>('button[data-filter]');
+		const items = grid.querySelectorAll<HTMLElement>('[data-category]');
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const selected = button.dataset.filter ?? 'Semua';
+				let visibleCount = 0;
+
+				buttons.forEach((btn) => {
+					const active = btn === button;
+					btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+					btn.classList.toggle('border-ink', active);
+					btn.classList.toggle('font-medium', active);
+					btn.classList.toggle('text-ink', active);
+					btn.classList.toggle('border-transparent', !active);
+					btn.classList.toggle('font-normal', !active);
+					btn.classList.toggle('text-ink-muted', !active);
+				});
+
+				items.forEach((item) => {
+					const match = selected === 'Semua' || item.dataset.category === selected;
+					item.classList.remove('is-filtering-in');
+					item.hidden = !match;
+					item.classList.toggle('hidden', !match);
+					item.classList.toggle('flex', match);
+					if (match) {
+						item.style.animationDelay = `${visibleCount * 55}ms`;
+						void item.offsetWidth;
+						item.classList.add('is-filtering-in');
+						visibleCount += 1;
+					}
+				});
+
+				if (countEl) {
+					countEl.textContent = `${visibleCount} dokumentasi`;
+				}
+			});
+		});
+	}
+</script>

@@ -1,0 +1,267 @@
+---
+import BrandLockup from '../components/BrandLockup.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
+import WhatsAppCta from '../components/WhatsAppCta.astro';
+import { services } from '../data/services';
+import { buildWhatsAppUrl, site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const prepHints = [
+	{
+		step: '01',
+		title: 'Perkiraan tanggal acara',
+		detail: 'Tanggal pasti, rentang bulan, atau rencana musim pernikahan yang sedang dipertimbangkan.',
+	},
+	{
+		step: '02',
+		title: 'Kota atau rencana venue',
+		detail: 'Pilihan gedung indoor, area taman outdoor, atau lokasi prosesi adat keluarga.',
+	},
+	{
+		step: '03',
+		title: 'Estimasi jumlah tamu',
+		detail: 'Gambaran skala undangan untuk membantu kami memetakan kebutuhan kru di lapangan.',
+	},
+] as const;
+---
+
+<BaseLayout
+	title={`Kontak & Konsultasi — ${site.name}`}
+	description={`Mulai konsultasi gratis via WhatsApp dengan ${site.name} di ${site.city}. Akses tautan resmi WhatsApp, Instagram, dan profil Google Maps.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<PageBanner
+			eyebrow="Kontak & konsultasi"
+			title="Mari bicarakan rencana pernikahan Anda."
+			subtitle="Setiap pernikahan memiliki kebutuhan keluarga, tradisi, dan karakteristik lokasi yang unik. Kami siap mendengarkan dan membantu Anda memetakan langkah awalnya."
+			breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
+		/>
+
+		<!-- Meja Konsultasi & Kanal Resmi -->
+		<section class="border-b border-hairline bg-paper py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-12 lg:grid-cols-12 lg:gap-0 lg:divide-x lg:divide-hairline">
+					<!-- Kolom Kiri: Jalur Percakapan WhatsApp -->
+					<div class="lg:col-span-7 lg:pr-14">
+						<p class="type-eyebrow text-gold-text">
+							Diskusi personal
+						</p>
+
+						<h2 class="type-section-title mt-3 text-ink">
+							Mulai percakapan bersama tim kami.
+						</h2>
+
+						<p class="type-lead mt-4 max-w-[52ch] text-ink-muted">
+							Tombol konsultasi di bawah akan membuka draf pesan WhatsApp ke nomor resmi{' '}
+							{site.name} yang dapat Anda sesuaikan sebelum dikirim.
+						</p>
+
+						<div class="mt-8">
+							<WhatsAppCta label="Konsultasi gratis via WhatsApp" />
+							<p class="type-caption mt-3 text-ink-muted">
+								Terhubung langsung ke nomor resmi {site.whatsappDisplay}.
+							</p>
+						</div>
+
+						<!-- Topik Konsultasi Spesifik Layanan -->
+						<div class="mt-14 border-t border-hairline pt-10">
+							<p class="type-eyebrow text-gold-text">Topik spesifik</p>
+							<h3 class="type-subsection-title mt-2 text-ink">
+								Pilih layanan yang ingin didiskusikan
+							</h3>
+							<p class="type-body-sm mt-2 max-w-[50ch] text-ink-muted">
+								Jika Anda sudah memiliki preferensi layanan, pilih salah satu topik berikut untuk
+								membuka format pesan WhatsApp yang sesuai:
+							</p>
+
+							<div class="mt-6 divide-y divide-hairline border-y border-hairline">
+								{
+									services.map((service, index) => (
+										<a
+											href={buildWhatsAppUrl(service.whatsappPrompt)}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="group flex items-center justify-between gap-4 py-5 no-underline transition-colors"
+										>
+											<div class="flex items-baseline gap-5">
+												<span
+													aria-hidden="true"
+													class="font-display text-lg font-normal text-gold-text tabular-nums"
+												>
+													{String(index + 1).padStart(2, '0')}
+												</span>
+												<div>
+													<span class="type-small-title block text-ink transition-colors group-hover:text-accent">
+														Konsultasi {service.name}
+													</span>
+													<span class="type-body-sm mt-1 block text-ink-muted">
+														{service.shortLabel}
+													</span>
+												</div>
+											</div>
+											<span
+												aria-hidden="true"
+												class="text-gold-text transition-transform group-hover:translate-x-1"
+											>
+												&#8599;
+											</span>
+										</a>
+									))
+								}
+							</div>
+						</div>
+					</div>
+
+					<!-- Kolom Kanan: Identitas & Kanal Resmi -->
+					<aside class="lg:col-span-5 lg:pl-14">
+						<div>
+							<BrandLockup size="md" theme="light" />
+							<p class="type-body-sm mt-4 max-w-[38ch] text-ink-muted">
+								Layanan Wedding Planner &amp; Wedding Organizer di {site.city}, Sumatera Utara.
+							</p>
+						</div>
+
+						<dl class="mt-8 divide-y divide-hairline border-y border-hairline">
+							<div class="py-4">
+								<dt class="type-label text-ink-muted">
+									WhatsApp Resmi
+								</dt>
+								<dd class="mt-1">
+									<a
+										href={buildWhatsAppUrl()}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="type-nav group flex min-h-[36px] items-center justify-between gap-4 text-ink transition-colors hover:text-accent"
+									>
+										<span>{site.whatsappDisplay}</span>
+										<span aria-hidden="true" class="text-gold-text">&#8599;</span>
+									</a>
+								</dd>
+							</div>
+
+							<div class="py-4">
+								<dt class="type-label text-ink-muted">
+									Instagram
+								</dt>
+								<dd class="mt-1">
+									<a
+										href={site.instagramUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="type-nav group flex min-h-[36px] items-center justify-between gap-4 text-ink transition-colors hover:text-accent"
+									>
+										<span>{site.instagramHandle}</span>
+										<span aria-hidden="true" class="text-gold-text">&#8599;</span>
+									</a>
+								</dd>
+							</div>
+
+							<div class="py-4">
+								<dt class="type-label text-ink-muted">
+									Google Maps
+								</dt>
+								<dd class="mt-1">
+									<a
+										href={site.reviewsUrl}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="type-nav group flex min-h-[36px] items-center justify-between gap-4 text-ink transition-colors hover:text-accent"
+									>
+										<span>Profil Bisnis &amp; Ulasan Klien</span>
+										<span aria-hidden="true" class="text-gold-text">&#8599;</span>
+									</a>
+								</dd>
+							</div>
+
+							{
+								site.office?.address && (
+									<div class="py-4">
+										<dt class="type-label text-ink-muted">
+											Alamat Kantor
+										</dt>
+										<dd class="type-body-sm mt-1 text-ink-muted">{site.office.address}</dd>
+									</div>
+								)
+							}
+							{
+								site.office?.hours && (
+									<div class="py-4">
+										<dt class="type-label text-ink-muted">
+											Jam Konsultasi
+										</dt>
+										<dd class="type-body-sm mt-1 text-ink-muted">{site.office.hours}</dd>
+									</div>
+								)
+							}
+						</dl>
+
+						{
+							!site.office?.address && (
+								<div class="mt-6 border-l-2 border-gold-decorative bg-surface/70 py-3.5 pr-4 pl-5">
+									<p class="type-caption text-ink-muted">
+										Alamat kantor dan jadwal pertemuan tatap muka dibagikan langsung melalui
+										konfirmasi WhatsApp setelah jadwal konsultasi disepakati.
+									</p>
+								</div>
+							)
+						}
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<!-- Sebelum Memulai (3 informasi opsional berproporsi arsitektural) -->
+		<section class="bg-surface py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+					<div class="lg:col-span-7">
+						<p class="type-eyebrow text-gold-text">
+							Panduan awal
+						</p>
+						<h2 class="type-section-title mt-3 text-ink">
+							Tidak perlu semua detail sudah pasti.
+						</h2>
+					</div>
+					<div class="lg:col-span-5">
+						<p class="type-body max-w-[48ch] text-ink-muted">
+							Apabila Anda sudah memiliki gambaran awal, tiga informasi opsional berikut akan
+							membantu tim kami menyiapkan saran yang lebih relevan:
+						</p>
+					</div>
+				</div>
+
+				<div class="mt-12 grid gap-8 border-t border-hairline pt-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-hairline md:pt-12">
+					{
+						prepHints.map((hint, index) => (
+							<div
+								class:list={[
+									index > 0 ? 'md:pl-8' : '',
+									index < prepHints.length - 1 ? 'md:pr-8' : '',
+								]}
+							>
+								<span
+									aria-hidden="true"
+									class="type-step-number text-gold-text"
+								>
+									{hint.step}
+								</span>
+								<h3 class="type-small-title mt-4 text-ink">
+									{hint.title}
+								</h3>
+								<p class="type-body-sm mt-2 text-ink-muted">
+									{hint.detail}
+								</p>
+							</div>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</BaseLayout>

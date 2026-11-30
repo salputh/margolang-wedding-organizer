@@ -1,0 +1,78 @@
+---
+import type { FaqItem } from '../data/faq';
+
+interface Props {
+	items: readonly FaqItem[];
+	showCategory?: boolean;
+}
+
+const { items, showCategory = false } = Astro.props;
+---
+
+<div class="divide-y divide-hairline border-y border-hairline">
+	{
+		items.map((faq, index) => (
+			<details
+				data-reveal="up"
+				style={`--reveal-delay: ${index * 70}ms`}
+				class="faq-item group py-6 transition-colors duration-300 sm:py-7"
+				open={index === 0}
+			>
+				<summary class="flex cursor-pointer list-none items-start justify-between gap-6 text-left [&::-webkit-details-marker]:hidden">
+					<div class="flex items-baseline gap-4 sm:gap-6">
+						<span
+							aria-hidden="true"
+							class="w-7 shrink-0 font-display text-lg font-normal text-gold-text tabular-nums transition-transform duration-300 group-open:translate-x-0.5"
+						>
+							{String(index + 1).padStart(2, '0')}
+						</span>
+						<div>
+							{showCategory && (
+								<span class="type-eyebrow mb-1.5 block text-gold-text">
+									{faq.category}
+								</span>
+							)}
+							<span class="type-faq-question block text-ink transition-colors duration-300 group-hover:text-accent">
+								{faq.question}
+							</span>
+						</div>
+					</div>
+					<span
+						aria-hidden="true"
+						class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-hairline text-lg leading-none font-normal text-gold-text transition-all duration-300 group-hover:border-ink group-hover:text-ink group-open:hidden"
+					>
+						+
+					</span>
+					<span
+						aria-hidden="true"
+						class="mt-0.5 hidden h-7 w-7 shrink-0 items-center justify-center border border-ink bg-ink text-lg leading-none font-normal text-paper transition-all duration-300 group-open:inline-flex"
+					>
+						&minus;
+					</span>
+				</summary>
+				<div class="faq-answer-body overflow-hidden">
+					<p class="type-body mt-4 max-w-[64ch] pl-11 text-ink-muted sm:pl-13">
+						{faq.answer}
+					</p>
+				</div>
+			</details>
+		))
+	}
+</div>
+
+<style>
+	.faq-item[open] .faq-answer-body {
+		animation: faqSlideDown 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@keyframes faqSlideDown {
+		from {
+			opacity: 0;
+			transform: translate3d(0, -6px, 0);
+		}
+		to {
+			opacity: 1;
+			transform: translate3d(0, 0, 0);
+		}
+	}
+</style>

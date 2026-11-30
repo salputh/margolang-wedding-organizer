@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import ConsultationBanner from '../../components/ConsultationBanner.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import WhatsAppCta from '../../components/WhatsAppCta.astro';
+import { services, type ServiceItem } from '../../data/services';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+	return services.map((service) => ({
+		params: { slug: service.slug },
+		props: { service },
+	}));
+}
+
+interface Props {
+	service: ServiceItem;
+}
+
+const { service } = Astro.props;
+const otherServices = services.filter((item) => item.slug !== service.slug);
+---
+
+<BaseLayout
+	title={`${service.name} — ${site.name}`}
+	description={`${service.summary} Layanan oleh ${site.name} di ${site.city}.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<PageBanner
+			eyebrow={service.shortLabel}
+			title={service.name}
+			subtitle={service.summary}
+			breadcrumbs={[
+				{ label: 'Beranda', href: '/' },
+				{ label: 'Layanan', href: '/layanan' },
+				{ label: service.name },
+			]}
+		/>
+
+		<section class="border-b border-hairline bg-paper py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+					<!-- Kolom Konten Editorial Utama -->
+					<div class="space-y-12 lg:col-span-8">
+						<figure class="group m-0">
+							<div
+								data-curtain
+								data-parallax-wrap
+								class="aspect-[16/10] overflow-hidden border border-hairline bg-surface"
+							>
+								<div
+									data-parallax="0.07"
+									data-parallax-target
+									class="h-full w-full"
+								>
+									<Image
+										src={service.image}
+										alt={service.imageAlt}
+										widths={[480, 800, 1200]}
+										sizes="(max-width: 1024px) 100vw, 66vw"
+										loading="eager"
+										class="h-full w-full object-cover object-[50%_24%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+									/>
+								</div>
+							</div>
+							<figcaption class="type-caption mt-3 text-ink-muted">
+								{service.imageAlt}
+							</figcaption>
+						</figure>
+
+						<div class="border-t border-hairline pt-10">
+							<p class="type-eyebrow text-gold-text">Gambaran layanan</p>
+							<h2 class="type-subsection-title mt-2.5 text-ink">
+								Peran pendampingan {service.name}
+							</h2>
+							<p class="type-lead mt-4 max-w-[60ch] text-ink-muted">
+								{service.description}
+							</p>
+
+							<div class="mt-8 border-l-2 border-gold-decorative bg-surface/70 py-4 pr-5 pl-6">
+								<h3 class="type-label text-gold-text">Kesiapan acara yang sesuai</h3>
+								<p class="type-body mt-1.5 text-ink">
+									{service.idealFor}
+								</p>
+							</div>
+						</div>
+
+						<div class="border-t border-hairline pt-10">
+							<p class="type-eyebrow text-gold-text">Ruang lingkup kerja</p>
+							<h2 class="type-subsection-title mt-2.5 text-ink">
+								Cakupan koordinasi utama
+							</h2>
+							<ol class="m-0 mt-6 list-none divide-y divide-hairline border-y border-hairline p-0">
+								{
+									service.scopePoints.map((point, index) => (
+										<li class="flex items-baseline gap-5 py-4 text-ink">
+											<span
+												aria-hidden="true"
+												class="font-display text-lg font-normal text-gold-text tabular-nums"
+											>
+												{String(index + 1).padStart(2, '0')}
+											</span>
+											<span class="type-body">{point}</span>
+										</li>
+									))
+								}
+							</ol>
+						</div>
+
+						<div class="border-t border-hairline pt-10">
+							<p class="type-eyebrow text-gold-text">Ketentuan operasional</p>
+							<h2 class="type-subsection-title mt-2.5 text-ink">
+								Catatan paket &amp; konfirmasi tim
+							</h2>
+							<ul class="type-body-sm mt-5 space-y-3 text-ink-muted">
+								{
+									service.processNotes.map((note) => (
+										<li class="flex items-start gap-3">
+											<span
+												aria-hidden="true"
+												class="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-text"
+											></span>
+											<span>{note}</span>
+										</li>
+									))
+								}
+							</ul>
+						</div>
+					</div>
+
+					<!-- Sidebar Editorial -->
+					<aside class="space-y-8 lg:sticky lg:top-28 lg:col-span-4">
+						<div class="border border-hairline bg-surface p-7 sm:p-8">
+							<p class="type-eyebrow text-gold-text">Mulai diskusi</p>
+							<h2 class="type-small-title mt-2 text-ink">
+								Konsultasi {service.name}
+							</h2>
+							<p class="type-body-sm mt-3 text-ink-muted">
+								Diskusikan perkiraan tanggal, konsep acara, serta kebutuhan paket langsung
+								bersama tim {site.name} melalui WhatsApp.
+							</p>
+
+							<dl class="mt-6 border-y border-hairline py-4">
+								<div>
+									<dt class="type-caption text-ink-muted">Status paket &amp; biaya</dt>
+									<dd class="type-body-sm mt-1 font-medium text-ink">
+										{service.pricingStatus}
+									</dd>
+								</div>
+							</dl>
+
+							<div class="mt-6">
+								<WhatsAppCta
+									label={`Tanya ${service.name}`}
+									message={service.whatsappPrompt}
+									class="w-full"
+								/>
+							</div>
+						</div>
+
+						<div class="border border-hairline bg-paper p-7 sm:p-8">
+							<p class="type-eyebrow text-gold-text">Pilihan pendampingan</p>
+							<h2 class="type-small-title mt-2 text-ink">Layanan lainnya</h2>
+							<ul class="m-0 mt-4 list-none divide-y divide-hairline border-t border-hairline p-0">
+								{
+									otherServices.map((other) => (
+										<li class="py-4 last:pb-0">
+											<a
+												href={`/layanan/${other.slug}`}
+												class="group flex items-baseline justify-between gap-3 no-underline"
+											>
+												<span class="font-display text-lg font-normal text-ink transition-colors group-hover:text-accent">
+													{other.name}
+												</span>
+												<span
+													aria-hidden="true"
+													class="text-gold-text transition-transform group-hover:translate-x-1"
+												>
+													&rarr;
+												</span>
+											</a>
+											<p class="type-caption mt-1 text-ink-muted">{other.shortLabel}</p>
+										</li>
+									))
+								}
+							</ul>
+							<div class="mt-6 border-t border-hairline pt-4">
+								<a
+									href="/layanan#perbandingan"
+									class="type-link inline-flex min-h-[36px] items-center text-sm"
+								>
+									Bandingkan seluruh layanan
+								</a>
+							</div>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<ConsultationBanner message={service.whatsappPrompt} />
+	</main>
+
+	<Footer />
+</BaseLayout>

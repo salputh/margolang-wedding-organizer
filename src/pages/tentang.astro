@@ -1,0 +1,342 @@
+---
+import { Image } from 'astro:assets';
+import layananWeddingOrganizer from '../assets/layanan-wedding-organizer.webp';
+import portofolioOutdoorKru from '../assets/portofolio-outdoor-kru.webp';
+import timMargolangAcara from '../assets/tim-margolang-acara.webp';
+import timMargolangMc from '../assets/tim-margolang-mc.webp';
+import timMargolangUtama from '../assets/tim-margolang-utama.webp';
+import ConsultationBanner from '../components/ConsultationBanner.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { buildWhatsAppUrl, site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const approachValues = [
+	{
+		number: '01',
+		title: 'Perencanaan terstruktur',
+		description: 'Menyusun daftar kebutuhan dan linimasa berdasarkan prioritas pengantin serta keluarga.',
+	},
+	{
+		number: '02',
+		title: 'Koordinasi lintas vendor',
+		description: 'Menyelaraskan jadwal, kebutuhan teknis panggung, dan komunikasi seluruh vendor.',
+	},
+	{
+		number: '03',
+		title: 'Pengawalan prosesi',
+		description: 'Menjaga alur prosesi adat, akad, maupun resepsi beserta transisi rundown di lokasi.',
+	},
+	{
+		number: '04',
+		title: 'Pendampingan keluarga',
+		description: 'Hadir mendampingi pengantin dan keluarga inti agar tetap tenang sepanjang acara.',
+	},
+] as const;
+
+const teamHighlights = [
+	{
+		roleTitle: 'Lead planner & koordinator utama',
+		description:
+			'Memimpin pemetaan kebutuhan, penyelarasan konsep acara, serta pengarahan seluruh kru pada hari pelaksanaan.',
+		photo: {
+			src: layananWeddingOrganizer,
+			alt: 'Tim planner dan koordinator Margolang Organizer bersama pasangan pengantin di pelaminan',
+			objectPosition: 'object-[50%_24%]',
+		},
+	},
+	{
+		roleTitle: 'Tim pendamping pengantin & keluarga',
+		description:
+			'Mendampingi kebutuhan pengantin dan keluarga inti selama rangkaian prosesi adat, akad, hingga resepsi.',
+		photo: {
+			src: timMargolangAcara,
+			alt: 'Tim Margolang Organizer berfoto bersama pasangan pengantin di pelaminan setelah mengawal jalannya acara',
+			objectPosition: 'object-[50%_24%]',
+		},
+	},
+	{
+		roleTitle: 'Tim teknis & manajemen lapangan',
+		description:
+			'Menjaga ketepatan waktu rundown, kesiapan area acara, serta sinkronisasi bersama pembawa acara dan vendor.',
+		photo: {
+			src: timMargolangMc,
+			alt: 'Kru teknis Margolang Organizer bertanda pengenal bersama pembawa acara dan pasangan pengantin',
+			objectPosition: 'object-[50%_22%]',
+		},
+	},
+] as const;
+---
+
+<BaseLayout
+	title={`Tentang Kami — ${site.name}`}
+	description={`Profil ${site.name}, tim wedding planner dan organizer di ${site.city}, serta pendekatan pendampingan dari persiapan hingga hari pernikahan.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<!-- Breadcrumb + Hero Split + Quick Facts -->
+		<section class="border-b border-hairline bg-paper">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pb-20">
+					<nav aria-label="Breadcrumb" class="mb-6">
+						<ol class="type-breadcrumb m-0 flex list-none flex-wrap items-center gap-2 p-0 text-ink-muted">
+							<li>
+								<a href="/" class="transition-colors hover:text-ink hover:underline underline-offset-4">
+									Beranda
+								</a>
+							</li>
+							<li aria-hidden="true" class="text-hairline">/</li>
+							<li aria-current="page" class="text-gold-text">Tentang Kami</li>
+						</ol>
+					</nav>
+
+					<div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+						<div class="space-y-5 lg:col-span-6">
+							<p class="type-eyebrow text-gold-text">Tentang Margolang</p>
+							<h1 class="type-page-title text-ink">
+								Orang-orang di balik ketenangan hari pernikahan Anda.
+							</h1>
+							<p class="type-lead max-w-[54ch] text-ink-muted">
+								Tim wedding planner dan organizer di {site.city} yang mendampingi calon
+								pengantin beserta keluarga sejak tahap perencanaan awal hingga hari pelaksanaan.
+							</p>
+
+							<div class="flex flex-wrap items-center gap-6 pt-3">
+								<a
+									href="/layanan"
+									class="btn-luxury type-button inline-flex min-h-[48px] items-center justify-center gap-3 rounded-none bg-ink px-7 py-3 text-paper hover:bg-accent-hover"
+								>
+									<span>Jelajahi layanan</span>
+									<span aria-hidden="true">&rarr;</span>
+								</a>
+								<a
+									href={site.reviewsUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="type-link inline-flex min-h-[44px] items-center text-sm text-gold-text hover:text-ink"
+								>
+									Ulasan klien di Google Maps &#8599;
+								</a>
+							</div>
+						</div>
+
+						<figure class="group m-0 lg:col-span-6">
+							<div
+								data-curtain
+								data-parallax-wrap
+								class="aspect-[4/3] overflow-hidden border border-hairline bg-surface"
+							>
+								<div
+									data-parallax="0.07"
+									data-parallax-target
+									class="h-full w-full"
+								>
+									<Image
+										src={portofolioOutdoorKru}
+										alt="Tim Margolang Organizer mengenakan rompi resmi mendampingi pasangan pengantin pada acara pernikahan"
+										widths={[480, 800, 1200]}
+										sizes="(max-width: 1024px) 100vw, 50vw"
+										loading="eager"
+										class="h-full w-full object-cover object-[50%_26%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+									/>
+								</div>
+							</div>
+							<figcaption class="type-caption mt-3 flex items-center justify-between text-ink-muted">
+								<span>Tim lapangan {site.name}</span>
+								<span>{site.city}, Sumatera Utara</span>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+
+				<dl class="m-0 grid grid-cols-1 divide-y divide-hairline border-t border-hairline py-6 sm:py-8 md:grid-cols-3 md:gap-8 md:divide-x md:divide-y-0">
+					<div class="pb-4 md:pb-0">
+						<dt class="type-label text-ink-muted">Basis operasional</dt>
+						<dd class="mt-1.5 font-medium text-ink">{site.city}, Sumatera Utara</dd>
+						<p class="type-caption mt-1 text-ink-muted">Layanan luar kota melalui konfirmasi tim</p>
+					</div>
+					<div class="py-4 md:py-0 md:pl-8">
+						<dt class="type-label text-ink-muted">Fokus pendampingan</dt>
+						<dd class="mt-1.5 font-medium text-ink">
+							Wedding Planning &amp; Wedding Organizer
+						</dd>
+						<p class="type-caption mt-1 text-ink-muted">Prosesi Adat, Resepsi Indoor &amp; Outdoor</p>
+					</div>
+					<div class="pt-4 md:pt-0 md:pl-8">
+						<dt class="type-label text-ink-muted">Jalur konsultasi</dt>
+						<dd class="mt-1.5 font-medium text-ink">
+							<a
+								href={buildWhatsAppUrl()}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="underline decoration-gold-text/50 underline-offset-4 transition-colors hover:text-accent"
+							>
+								{site.whatsappDisplay}
+							</a>
+						</dd>
+						<p class="type-caption mt-1 text-ink-muted">Konsultasi awal gratis melalui WhatsApp</p>
+					</div>
+				</dl>
+			</div>
+		</section>
+
+		<!-- Pendekatan Kami + Empat Pilar -->
+		<section aria-labelledby="heading-pendekatan" class="border-b border-hairline bg-surface py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid items-start gap-8 lg:grid-cols-12 lg:gap-16">
+					<div class="lg:col-span-5">
+						<p class="type-eyebrow text-gold-text">Pendekatan kami</p>
+						<h2 id="heading-pendekatan" class="type-section-title mt-3 text-ink">
+							Setiap keluarga memiliki cerita dan prioritas yang berbeda.
+						</h2>
+					</div>
+
+					<div class="max-w-[62ch] space-y-5 lg:col-span-7">
+						<p class="type-lead text-ink-muted">
+							Susunan adat, ekspektasi keluarga besar, hingga karakteristik setiap gedung atau
+							ruang terbuka membutuhkan penanganan yang spesifik.
+						</p>
+						<p class="type-body text-ink-muted">
+							Margolang Organizer membantu memetakan rencana secara realistis dan menjaga
+							komunikasi lintas vendor sejak jauh hari. Saat hari pernikahan tiba, tim kami
+							mengambil alih kendali teknis di lapangan agar Anda dan keluarga dapat hadir
+							sepenuhnya di setiap momen.
+						</p>
+					</div>
+				</div>
+
+				<div class="mt-12 grid gap-8 border-t border-hairline pt-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-hairline lg:pt-12">
+					{
+						approachValues.map((value, index) => (
+							<article
+								class:list={[
+									index > 0 ? 'lg:pl-8' : '',
+									index < approachValues.length - 1 ? 'lg:pr-8' : '',
+								]}
+							>
+								<p aria-hidden="true" class="type-step-number text-gold-text">
+									{value.number}
+								</p>
+								<h3 class="type-small-title mt-5 text-ink">{value.title}</h3>
+								<p class="type-body-sm mt-3 text-ink-muted">{value.description}</p>
+							</article>
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Tim Kami + Pembagian Peran -->
+		<section aria-labelledby="heading-tim" class="border-b border-hairline bg-paper py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+					<figure class="group m-0 lg:col-span-7">
+						<div
+							data-curtain
+							data-parallax-wrap
+							class="aspect-[5/4] overflow-hidden border border-hairline bg-surface"
+						>
+							<div
+								data-parallax="0.07"
+								data-parallax-target
+								class="h-full w-full"
+							>
+								<Image
+									src={timMargolangUtama}
+									alt="Potret tim inti dan koordinator Margolang Organizer di panggung pelaminan acara pernikahan"
+									widths={[480, 800, 1200]}
+									sizes="(max-width: 1024px) 100vw, 58vw"
+									loading="lazy"
+									class="h-full w-full object-cover object-[50%_22%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+								/>
+							</div>
+						</div>
+						<figcaption class="type-caption mt-3 text-ink-muted">
+							Tim koordinator {site.name} seusai pengawalan resepsi pernikahan
+						</figcaption>
+					</figure>
+
+					<div class="space-y-5 lg:col-span-5">
+						<p class="type-eyebrow text-gold-text">Tim lapangan</p>
+						<h2 id="heading-tim" class="type-section-title text-ink">
+							Sinergi peran di balik layar.
+						</h2>
+						<p class="type-lead text-ink-muted">
+							Keberhasilan acara bergantung pada kejelasan tugas setiap anggota kru di lapangan.
+						</p>
+						<p class="type-body text-ink-muted">
+							Mulai dari penyusunan dokumen rundown hingga pendampingan keluarga dan pengaturan
+							transisi panggung, setiap personel bergerak dalam satu komando koordinasi yang
+							terukur.
+						</p>
+						<div class="pt-2">
+							<a
+								href={site.instagramUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="type-link inline-flex min-h-[44px] items-center text-sm text-gold-text hover:text-ink"
+							>
+								Lihat dokumentasi kerja tim di Instagram &#8599;
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<div class="mt-16 border-t border-hairline pt-12 lg:mt-20 lg:pt-16">
+					<div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+						<div>
+							<p class="type-eyebrow text-gold-text">Struktur kru</p>
+							<h2 class="type-section-title mt-3 text-ink">Pembagian fungsi kerja di lapangan.</h2>
+						</div>
+						<p class="type-body max-w-[46ch] text-ink-muted">
+							Tiga divisi utama yang saling menopang sepanjang tahap persiapan hingga hari
+							pelaksanaan acara.
+						</p>
+					</div>
+
+					<div class="mt-10 grid gap-8 md:grid-cols-3 lg:mt-12">
+						{
+							teamHighlights.map((member, index) => (
+								<article class="group flex flex-col">
+									<div
+										data-curtain
+										data-parallax-wrap
+										class="aspect-[4/3] overflow-hidden border border-hairline bg-surface"
+									>
+										<div
+											data-parallax="0.06"
+											data-parallax-target
+											class="h-full w-full"
+										>
+											<Image
+												src={member.photo.src}
+												alt={member.photo.alt}
+												widths={[480, 800]}
+												sizes="(max-width: 768px) 100vw, 33vw"
+												loading="lazy"
+												class:list={[
+													'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]',
+													member.photo.objectPosition,
+												]}
+											/>
+										</div>
+									</div>
+									<div class="mt-4 flex items-baseline justify-between">
+										<span class="type-label text-gold-text">Divisi {String(index + 1).padStart(2, '0')}</span>
+									</div>
+									<h3 class="type-small-title mt-2 text-ink">{member.roleTitle}</h3>
+									<p class="type-body-sm mt-2.5 text-ink-muted">{member.description}</p>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<ConsultationBanner />
+	</main>
+
+	<Footer />
+</BaseLayout>

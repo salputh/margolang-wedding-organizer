@@ -1,0 +1,58 @@
+---
+interface Props {
+	eyebrow?: string;
+	title: string;
+	description?: string;
+	headingId?: string;
+	align?: 'left' | 'center';
+	dark?: boolean;
+}
+
+const {
+	eyebrow,
+	title,
+	description,
+	headingId,
+	align = 'left',
+	dark = false,
+} = Astro.props;
+
+const isCenter = align === 'center';
+---
+
+<div class:list={[isCenter ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl text-left']}>
+	{
+		eyebrow && (
+			<p
+				class:list={[
+					'type-eyebrow',
+					dark ? 'text-gold' : 'text-gold-text',
+				]}
+			>
+				{eyebrow}
+			</p>
+		)
+	}
+	<h2
+		id={headingId}
+		class:list={[
+			'type-section-title mt-3',
+			dark ? 'text-paper' : 'text-ink',
+		]}
+	>
+		{title}
+	</h2>
+	{
+		description && (
+			<p
+				class:list={[
+					'type-lead mt-4 max-w-[60ch]',
+					dark ? 'text-paper/80' : 'text-ink-muted',
+					isCenter && 'mx-auto',
+				]}
+			>
+				{description}
+			</p>
+		)
+	}
+</div>

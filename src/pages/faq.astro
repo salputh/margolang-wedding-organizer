@@ -1,0 +1,84 @@
+---
+import ConsultationBanner from '../components/ConsultationBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import PageBanner from '../components/PageBanner.astro';
+import WorkflowTimeline from '../components/WorkflowTimeline.astro';
+import { faqItems } from '../data/faq';
+import { buildWhatsAppUrl, site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title={`Cara Kerja & FAQ — ${site.name}`}
+	description={`Alur kerja pendampingan pernikahan dan pertanyaan yang sering diajukan calon pengantin kepada ${site.name} di ${site.city}.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<PageBanner
+			eyebrow="Panduan persiapan"
+			title="Alur kerja & pertanyaan umum."
+			subtitle="Tahapan pendampingan dari konsultasi awal hingga hari pelaksanaan acara, beserta jawaban atas pertanyaan yang paling sering diajukan."
+			breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Cara Kerja & FAQ' }]}
+		/>
+
+		<!-- Alur Kerja 5 Tahap -->
+		<WorkflowTimeline
+			steps={site.workflowSteps}
+			headingId="heading-alur"
+			eyebrow="Alur pendampingan"
+			title="Lima tahapan menuju hari pernikahan."
+			description="Urutan berikut berlaku sebagai kerangka kerja utama dan dapat disesuaikan dengan kesiapan persiapan Anda."
+		/>
+
+		<!-- Daftar Pertanyaan (Split 12-kolom editorial) -->
+		<section aria-labelledby="heading-faq" class="border-b border-hairline bg-surface py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+					<div class="lg:sticky lg:top-28 lg:col-span-4">
+						<p class="type-eyebrow text-gold-text">
+							Pertanyaan umum
+						</p>
+						<h2
+							id="heading-faq"
+							class="type-section-title mt-3 text-ink"
+						>
+							Hal yang perlu Anda ketahui.
+						</h2>
+						<p class="type-body mt-4 text-ink-muted">
+							Temukan penjelasan mengenai cara memulai konsultasi, perbedaan cakupan layanan,
+							hingga informasi paket dan ulasan klien.
+						</p>
+						<div class="mt-8 border-t border-hairline pt-6">
+							<p class="type-body-sm text-ink-muted">
+								Punya pertanyaan spesifik mengenai tradisi adat atau rencana venue Anda?
+							</p>
+							<a
+								href={buildWhatsAppUrl()}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="type-link mt-2 inline-flex min-h-[36px] items-center text-sm"
+							>
+								Tanyakan langsung via WhatsApp &#8599;
+							</a>
+						</div>
+					</div>
+
+					<div class="lg:col-span-8">
+						<FaqAccordion items={faqItems} showCategory={true} />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<ConsultationBanner
+			eyebrow="Konsultasi langsung"
+			title="Masih ada hal yang ingin Anda tanyakan?"
+			description="Sampaikan pertanyaan atau gambaran awal acara Anda langsung melalui WhatsApp tanpa perlu mengisi formulir pendaftaran."
+		/>
+	</main>
+
+	<Footer />
+</BaseLayout>

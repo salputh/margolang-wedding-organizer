@@ -1,0 +1,92 @@
+---
+import type { PortfolioItem } from '../data/portfolio';
+import PhotoFrame from './PhotoFrame.astro';
+
+interface Props {
+	item: PortfolioItem;
+	index?: number;
+}
+
+const { item, index } = Astro.props;
+---
+
+<article class="group relative flex flex-col">
+	<PhotoFrame
+		photo={item.coverPhoto}
+		isPreviewSlot={item.isPreviewSlot}
+		aspectClass="aspect-[4/3]"
+		sizes="(max-width: 768px) 100vw, 33vw"
+	/>
+
+	<div class="mt-4 flex items-baseline justify-between gap-2">
+		<span class="type-label text-gold-text">{item.category}</span>
+		{
+			typeof index === 'number' ? (
+				<span aria-hidden="true" class="type-caption text-ink-muted tabular-nums">
+					{String(index + 1).padStart(2, '0')}
+				</span>
+			) : (
+				item.isPreviewSlot && (
+					<span class="type-caption text-ink-muted">
+						Pratinjau
+					</span>
+				)
+			)
+		}
+	</div>
+
+	<h3 class="type-small-title mt-2 text-ink transition-colors group-hover:text-accent">
+		<a
+			href={`/portofolio/${item.slug}`}
+			class="no-underline after:absolute after:inset-0 focus-visible:outline-offset-4"
+		>
+			{item.title}
+		</a>
+	</h3>
+
+	<p class="type-body-sm mt-2.5 flex-1 text-ink-muted">
+		{item.summary}
+	</p>
+
+	{
+		(item.venue || item.year || item.credit) && (
+			<dl class="type-caption mt-4 space-y-1 border-t border-hairline pt-3 text-ink-muted">
+				{item.venue && (
+					<div>
+						<dt class="inline font-medium text-ink">Lokasi: </dt>
+						<dd class="inline">{item.venue}</dd>
+					</div>
+				)}
+				{item.year && (
+					<div>
+						<dt class="inline font-medium text-ink">Tahun: </dt>
+						<dd class="inline">{item.year}</dd>
+					</div>
+				)}
+				{item.credit && (
+					<div>
+						<dt class="inline font-medium text-ink">Kredit: </dt>
+						<dd class="inline">{item.credit}</dd>
+					</div>
+				)}
+			</dl>
+		)
+	}
+
+	<div class="mt-6 flex items-center justify-between gap-4 border-t border-hairline pt-3.5">
+		<span class="type-body-sm inline-flex min-h-[36px] items-center gap-1.5 font-medium text-ink transition-colors group-hover:text-accent">
+			<span>Lihat detail acara</span>
+			<span aria-hidden="true">&rarr;</span>
+		</span>
+		<a
+			href={item.sourceUrl}
+			target="_blank"
+			rel="noopener noreferrer"
+			aria-label={`Lihat dokumentasi ${item.title} di Instagram`}
+			class="type-caption relative z-10 inline-flex min-h-[36px] items-center gap-1 text-ink-muted transition-colors hover:text-ink hover:underline underline-offset-4"
+		>
+			<span>Instagram</span>
+			<span aria-hidden="true">&#8599;</span>
+		</a>
+	</div>
+</article>

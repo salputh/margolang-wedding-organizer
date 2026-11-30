@@ -1,0 +1,52 @@
+---
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/brand-logo.webp';
+
+interface Props {
+	size?: 'sm' | 'md';
+	theme?: 'dark' | 'light';
+}
+
+const { size = 'sm', theme = 'dark' } = Astro.props;
+const organizerLetters = ['O', 'R', 'G', 'A', 'N', 'I', 'Z', 'E', 'R'];
+const isMedium = size === 'md';
+const isLight = theme === 'light';
+---
+
+<span class="inline-flex items-center gap-3">
+	<Image
+		src={brandLogo}
+		alt=""
+		aria-hidden="true"
+		widths={isMedium ? [96, 144] : [80, 120]}
+		sizes={isMedium ? '48px' : '40px'}
+		loading="eager"
+		class:list={[
+			'shrink-0 rounded-none border bg-ink-deep object-cover',
+			isLight ? 'border-ink/15' : 'border-gold/45',
+			isMedium ? 'h-12 w-12' : 'h-10 w-10',
+		]}
+	/>
+	<span class="inline-flex w-fit flex-col justify-center">
+		<span
+			class:list={[
+				'font-display leading-[0.95] font-normal tracking-normal',
+				isLight ? 'text-ink' : 'text-paper',
+				isMedium ? 'text-[1.9rem] sm:text-[2.1rem]' : 'text-[1.6rem] sm:text-[1.85rem]',
+			]}
+		>
+			Margolang
+		</span>
+		<span class="sr-only"> Organizer</span>
+		<span
+			aria-hidden="true"
+			class:list={[
+				'mt-1.5 flex w-full justify-between font-sans leading-none font-medium uppercase',
+				isLight ? 'text-gold-text' : 'text-gold',
+				isMedium ? 'text-[10px]' : 'text-[9px] sm:text-[10px]',
+			]}
+		>
+			{organizerLetters.map((letter) => <span>{letter}</span>)}
+		</span>
+	</span>
+</span>

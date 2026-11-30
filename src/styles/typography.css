@@ -1,0 +1,282 @@
+:root {
+	/* Font families — Classic Timeless (Georgia + Inter) */
+	--font-display: Georgia, 'Times New Roman', serif;
+	--font-body: 'Inter Variable', Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+		sans-serif;
+
+	/* Font weights */
+	--fw-regular: 400;
+	--fw-medium: 500;
+	--fw-semibold: 600;
+	--fw-bold: 700;
+
+	/* Fluid type scale */
+	--fs-display: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+	--fs-page-title: clamp(2.25rem, 1.625rem + 2.5vw, 3.5rem);
+	--fs-section-title: clamp(1.875rem, 1.4375rem + 1.75vw, 2.75rem);
+	--fs-subsection-title: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+	--fs-small-title: clamp(1.3125rem, 1.21875rem + 0.375vw, 1.5rem);
+	--fs-body-lg: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+	--fs-body: clamp(0.9375rem, 0.90625rem + 0.125vw, 1rem);
+	--fs-body-sm: 0.875rem;
+	--fs-label: 0.8125rem;
+	--fs-nav: 0.875rem;
+	--fs-button: 0.875rem;
+	--fs-faq-question: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+	--fs-caption: 0.75rem;
+	--fs-step-number: clamp(2rem, 1.75rem + 1vw, 2.5rem);
+
+	/* Line heights */
+	--lh-display: 1.08;
+	--lh-page-title: 1.12;
+	--lh-section-title: 1.18;
+	--lh-subsection-title: 1.22;
+	--lh-small-title: 1.3;
+	--lh-body: 1.7;
+	--lh-body-sm: 1.65;
+	--lh-label: 1.5;
+	--lh-nav: 1.45;
+	--lh-button: 1.4;
+	--lh-caption: 1.55;
+
+	/* Letter spacing */
+	--ls-display: -0.035em;
+	--ls-page-title: -0.03em;
+	--ls-section-title: -0.025em;
+	--ls-subsection-title: -0.02em;
+	--ls-small-title: -0.01em;
+	--ls-label: 0.01em;
+	--ls-normal: 0;
+
+	/* Typography colors mapped to project tokens */
+	--type-ink: var(--color-ink);
+	--type-ivory: var(--color-paper);
+	--type-linen: var(--color-surface);
+	--type-muted: var(--color-ink-muted);
+	--type-gold: var(--color-gold-text);
+	--type-gold-decorative: var(--color-gold-decorative);
+	--type-champagne: var(--color-gold);
+	--type-muted-on-dark: #c6beb2;
+	--type-line: var(--color-hairline);
+
+	/* Semantic text colors; inherited by section variants */
+	--text-primary: var(--type-ink);
+	--text-secondary: var(--type-muted);
+	--text-accent: var(--type-gold);
+}
+
+@layer base {
+	html {
+		font-size: 100%;
+	}
+
+	body {
+		font-family: var(--font-body);
+		font-size: var(--fs-body);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-body);
+		color: var(--text-primary);
+		font-optical-sizing: auto;
+	}
+
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--font-display);
+		font-style: normal;
+		font-weight: var(--fw-regular);
+		color: var(--text-primary);
+		text-transform: none;
+		overflow-wrap: break-word;
+	}
+
+	h1 {
+		font-size: var(--fs-page-title);
+		line-height: var(--lh-page-title);
+		letter-spacing: var(--ls-page-title);
+	}
+
+	h2 {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+		letter-spacing: var(--ls-section-title);
+	}
+
+	h3 {
+		font-size: var(--fs-subsection-title);
+		line-height: var(--lh-subsection-title);
+		letter-spacing: var(--ls-subsection-title);
+	}
+
+	h4,
+	h5,
+	h6 {
+		font-size: var(--fs-small-title);
+		line-height: var(--lh-small-title);
+		letter-spacing: var(--ls-small-title);
+	}
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+	}
+}
+
+@layer components {
+	.type-display,
+	.type-page-title,
+	.type-section-title,
+	.type-subsection-title,
+	.type-small-title {
+		font-family: var(--font-display);
+		font-style: normal;
+		font-weight: var(--fw-regular);
+		color: var(--text-primary);
+		text-transform: none;
+		overflow-wrap: break-word;
+	}
+
+	.type-display {
+		font-size: var(--fs-display);
+		line-height: var(--lh-display);
+		letter-spacing: var(--ls-display);
+	}
+
+	.type-page-title {
+		font-size: var(--fs-page-title);
+		line-height: var(--lh-page-title);
+		letter-spacing: var(--ls-page-title);
+	}
+
+	.type-section-title {
+		font-size: var(--fs-section-title);
+		line-height: var(--lh-section-title);
+		letter-spacing: var(--ls-section-title);
+	}
+
+	.type-subsection-title {
+		font-size: var(--fs-subsection-title);
+		line-height: var(--lh-subsection-title);
+		letter-spacing: var(--ls-subsection-title);
+	}
+
+	.type-small-title {
+		font-size: var(--fs-small-title);
+		line-height: var(--lh-small-title);
+		letter-spacing: var(--ls-small-title);
+	}
+
+	.type-lead {
+		font-family: var(--font-body);
+		font-size: var(--fs-body-lg);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-body);
+		color: var(--text-secondary);
+	}
+
+	.type-body {
+		font-family: var(--font-body);
+		font-size: var(--fs-body);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-body);
+	}
+
+	.type-body-sm {
+		font-family: var(--font-body);
+		font-size: var(--fs-body-sm);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-body-sm);
+	}
+
+	.type-muted {
+		color: var(--text-secondary);
+	}
+
+	.type-measure {
+		max-inline-size: 65ch;
+	}
+
+	.type-eyebrow,
+	.type-label,
+	.type-breadcrumb {
+		font-family: var(--font-body);
+		font-size: var(--fs-label);
+		font-weight: var(--fw-medium);
+		line-height: var(--lh-label);
+		letter-spacing: var(--ls-label);
+		text-transform: none;
+		font-style: normal;
+		color: var(--text-secondary);
+	}
+
+	.type-nav {
+		font-family: var(--font-body);
+		font-size: var(--fs-nav);
+		font-weight: var(--fw-medium);
+		line-height: var(--lh-nav);
+		letter-spacing: var(--ls-normal);
+	}
+
+	.type-button {
+		font-family: var(--font-body);
+		font-size: var(--fs-button);
+		font-weight: var(--fw-semibold);
+		line-height: var(--lh-button);
+		letter-spacing: var(--ls-normal);
+		text-transform: none;
+	}
+
+	.type-faq-question {
+		font-family: var(--font-body);
+		font-size: var(--fs-faq-question);
+		font-weight: var(--fw-medium);
+		line-height: 1.5;
+		letter-spacing: -0.01em;
+		color: var(--text-primary);
+		text-align: start;
+	}
+
+	.type-caption {
+		font-family: var(--font-body);
+		font-size: var(--fs-caption);
+		font-weight: var(--fw-regular);
+		line-height: var(--lh-caption);
+		color: var(--text-secondary);
+	}
+
+	.type-step-number {
+		font-family: var(--font-display);
+		font-size: var(--fs-step-number);
+		font-weight: var(--fw-regular);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		font-variant-numeric: lining-nums tabular-nums;
+		color: var(--text-accent);
+	}
+
+	.type-link {
+		font-weight: var(--fw-medium);
+		color: var(--text-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.24em;
+		text-decoration-thickness: 1px;
+	}
+
+	.type-link:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+
+	/* Apply to dark sections so semantic text tokens preserve WCAG AA contrast. */
+	.theme-dark {
+		--text-primary: var(--type-ivory);
+		--text-secondary: var(--type-muted-on-dark);
+		--text-accent: var(--type-champagne);
+		color: var(--text-primary);
+	}
+}

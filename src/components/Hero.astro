@@ -1,0 +1,156 @@
+---
+import { getImage } from 'astro:assets';
+import heroLandscapeImg from '../assets/hero-adat-jawa-landscape.webp';
+import heroPortraitImg from '../assets/hero-adat-jawa-portrait.webp';
+import { site } from '../data/site';
+import WhatsAppCta from './WhatsAppCta.astro';
+
+const heroLandscape = await getImage({
+	src: heroLandscapeImg,
+	widths: [768, 1280, 1800],
+	format: 'webp',
+});
+const heroPortrait = await getImage({
+	src: heroPortraitImg,
+	widths: [480, 768, 1000],
+	format: 'webp',
+});
+---
+
+<section
+	id="utama"
+	class="relative flex min-h-[92svh] flex-col justify-between overflow-hidden bg-ink-deep text-paper sm:min-h-[96svh]"
+>
+	<picture
+		data-parallax="0.22"
+		data-hero-parallax
+		class="pointer-events-none absolute inset-0 block h-full w-full will-change-transform"
+	>
+		<source
+			media="(min-width: 640px)"
+			srcset={heroLandscape.srcSet.attribute}
+			sizes="100vw"
+			width={heroLandscapeImg.width}
+			height={heroLandscapeImg.height}
+		/>
+		<img
+			src={heroPortrait.src}
+			srcset={heroPortrait.srcSet.attribute}
+			sizes="100vw"
+			width={heroPortraitImg.width}
+			height={heroPortraitImg.height}
+			alt="Pasangan pengantin dalam busana adat Jawa pada rangkaian acara pernikahan yang didampingi Margolang Organizer"
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+			class="h-full w-full object-cover object-[50%_20%] sm:object-[50%_22%]"
+		/>
+	</picture>
+
+	<!-- Pencahayaan sinematik simetris agar kedua mempelai terlihat harmonis dan teks di tengah tampil megah -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 bg-ink-deep/55"
+	></div>
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(20,17,14,0.72)_0%,rgba(20,17,14,0.42)_55%,rgba(20,17,14,0.78)_100%)]"
+	></div>
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-deep/95 via-transparent to-ink-deep/75"
+	></div>
+
+	<div
+		data-hero-content
+		data-no-auto-reveal
+		class="theme-dark relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 pt-28 pb-12 text-center will-change-transform sm:px-6 sm:pt-36 sm:pb-16 lg:px-8"
+	>
+		<p
+			data-reveal="up"
+			style="--reveal-delay: 60ms"
+			class="type-eyebrow inline-flex items-center justify-center gap-3.5 text-gold"
+		>
+			<span aria-hidden="true" class="h-px w-8 bg-gold/75 sm:w-12"></span>
+			<span>Wedding Planner &amp; Organizer di {site.city}</span>
+			<span aria-hidden="true" class="h-px w-8 bg-gold/75 sm:w-12"></span>
+		</p>
+
+		<h1
+			data-reveal="up"
+			style="--reveal-delay: 160ms"
+			class="type-display mx-auto mt-5 max-w-[20ch] text-balance text-paper"
+		>
+			Merancang dengan ketelitian, mendampingi dengan ketenangan.
+		</h1>
+
+		<p
+			data-reveal="up"
+			style="--reveal-delay: 260ms"
+			class="type-lead mx-auto mt-6 max-w-[56ch] text-paper/85"
+		>
+			Dari pemetaan konsep awal hingga koordinasi seluruh prosesi di hari pelaksanaan,{' '}
+			{site.name} mendampingi Anda dan keluarga di {site.city} mewujudkan pernikahan yang tertib,
+			khidmat, dan berkesan.
+		</p>
+
+		<div
+			data-reveal="up"
+			style="--reveal-delay: 360ms"
+			class="mt-10 flex w-full flex-col items-stretch justify-center gap-4 sm:w-auto sm:flex-row sm:items-center sm:gap-5"
+		>
+			<WhatsAppCta
+				variant="dark-surface"
+				label="Konsultasi gratis via WhatsApp"
+			/>
+
+			<a
+				href="/portofolio"
+				class="btn-luxury type-button inline-flex min-h-[48px] items-center justify-center border border-white/30 bg-ink-deep/45 px-7 py-3 text-paper backdrop-blur-xs hover:border-gold hover:text-gold focus-visible:outline-gold"
+			>
+				Jelajahi portofolio acara
+			</a>
+		</div>
+	</div>
+
+	<!-- Strip ringkasan arsitektural simetris di kaki hero -->
+	<div
+		data-no-auto-reveal
+		class="theme-dark relative border-t border-white/15 bg-ink-deep/80 backdrop-blur-xs"
+	>
+		<div class="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+			<dl class="m-0 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:divide-x sm:divide-white/15 sm:text-center">
+				<div
+					data-reveal="up"
+					style="--reveal-delay: 420ms"
+					class="flex items-baseline justify-between gap-2 sm:block sm:px-4"
+				>
+					<dt class="type-caption text-paper/65">Layanan utama</dt>
+					<dd class="type-body-sm mt-0.5 font-medium text-paper">
+						Wedding Planning &amp; Organizer
+					</dd>
+				</div>
+				<div
+					data-reveal="up"
+					style="--reveal-delay: 500ms"
+					class="flex items-baseline justify-between gap-2 border-t border-white/10 pt-2.5 sm:block sm:border-t-0 sm:px-4 sm:pt-0"
+				>
+					<dt class="type-caption text-paper/65">Format rangkaian acara</dt>
+					<dd class="type-body-sm mt-0.5 font-medium text-paper">
+						Prosesi Adat, Resepsi Indoor &amp; Outdoor
+					</dd>
+				</div>
+				<div
+					data-reveal="up"
+					style="--reveal-delay: 580ms"
+					class="flex items-baseline justify-between gap-2 border-t border-white/10 pt-2.5 sm:block sm:border-t-0 sm:px-4 sm:pt-0"
+				>
+					<dt class="type-caption text-paper/65">Wilayah pendampingan</dt>
+					<dd class="type-body-sm mt-0.5 font-medium text-paper">
+						{site.city} &amp; sekitarnya
+					</dd>
+				</div>
+			</dl>
+		</div>
+	</div>
+</section>

@@ -1,0 +1,32 @@
+{
+  "name": "Margolang Organizer",
+  "service_title": "Wedding Planner & Organizer",
+  "city": "Medan",
+  "instagram_handle": "margolang_organizer",
+  "instagram_url": "https://www.instagram.com/margolang_organizer/",
+  "whatsapp_number": "6285275342902",
+  "whatsapp_url": "https://wa.me/6285275342902",
+  "offers_free_consultation": true,
+  "owner_handle_as_shown_in_bio": "arifhamdani_Margolang",
+  "profile_display_label": "WO Medan Terbaik - Margolang Organizer",
+  "profile_seen_on": "2026-11-30",
+  "profile_snapshot_counts": {
+    "post_count": 430,
+    "followers": 1884,
+    "following": 948
+  },
+  "business_map_url_from_prior_brief": "https://maps.app.goo.gl/9y67Td5EJrWPr4tWA",
+  "contact_address_publishable": null,
+  "brand_asset": {
+    "type": "instagram_profile_image",
+    "source_url": "https://www.instagram.com/margolang_organizer/",
+    "media": {
+      "file": "media/brand/avatar-instagram.webp",
+      "width": 1000,
+      "height": 1000,
+      "bytes": 29756,
+      "sha256": "f7cbf0fc6c2b7ff19e9b3195f4a2a5e995198e4ed179190ea8c1c74b524f6dd1"
+    },
+    "website_rights": "confirmation_required"
+  }
+}

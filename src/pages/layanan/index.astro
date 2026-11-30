@@ -1,0 +1,379 @@
+---
+import { Image } from 'astro:assets';
+import ConsultationBanner from '../../components/ConsultationBanner.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import WhatsAppCta from '../../components/WhatsAppCta.astro';
+import { serviceComparison, services } from '../../data/services';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+	title={`Layanan — ${site.name}`}
+	description={`Ringkasan layanan Wedding Planning dan Wedding Organizer oleh ${site.name} di ${site.city}.`}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<!-- Breadcrumb & Intro Layanan -->
+		<section class="border-b border-hairline bg-paper pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pb-20">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<nav aria-label="Breadcrumb" class="mb-6">
+					<ol class="type-breadcrumb m-0 flex list-none flex-wrap items-center gap-2 p-0 text-ink-muted">
+						<li>
+							<a href="/" class="transition-colors hover:text-ink hover:underline underline-offset-4">
+								Beranda
+							</a>
+						</li>
+						<li aria-hidden="true" class="text-hairline">/</li>
+						<li aria-current="page" class="text-gold-text">Layanan</li>
+					</ol>
+				</nav>
+
+				<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+					<div class="lg:col-span-7">
+						<p class="type-eyebrow text-gold-text">Layanan pernikahan</p>
+						<h1 class="type-page-title mt-3 text-ink lg:max-w-[18ch]">
+							Pendampingan sesuai kebutuhan pernikahan Anda.
+						</h1>
+					</div>
+
+					<div class="lg:col-span-5">
+						<p class="type-lead max-w-[48ch] text-ink-muted">
+							Mulai dari merencanakan konsep dan daftar vendor hingga mengoordinasikan hari
+							pernikahan, pilih pendampingan yang selaras dengan tahap persiapan Anda.
+						</p>
+						<div class="mt-6 flex flex-wrap gap-6">
+							{
+								services.map((service) => (
+									<a
+										href={`#${service.slug}`}
+										class="type-nav inline-flex min-h-[44px] items-center gap-1.5 text-gold-text underline decoration-gold-text/45 underline-offset-4 transition-colors hover:text-ink"
+									>
+										<span>{service.name}</span>
+										<span aria-hidden="true">&darr;</span>
+									</a>
+								))
+							}
+							<a
+								href="#perbandingan"
+								class="type-nav inline-flex min-h-[44px] items-center gap-1.5 text-ink-muted underline decoration-hairline underline-offset-4 transition-colors hover:text-ink"
+							>
+								<span>Tabel perbandingan</span>
+								<span aria-hidden="true">&darr;</span>
+							</a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Detail Tiap Layanan (Split Alternating Editorial dengan Efek Parallax) -->
+		{
+			services.map((service, index) => {
+				const isReversed = index % 2 === 1;
+				return (
+					<section
+						id={service.slug}
+						aria-labelledby={`title-${service.slug}`}
+						class="border-b border-hairline bg-paper py-16 sm:py-24 [scroll-margin-top:5.5rem]"
+					>
+						<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+							<div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-16">
+								<figure class:list={['group m-0 min-w-0 lg:col-span-6', isReversed && 'lg:order-2']}>
+									<div
+										data-curtain
+										data-parallax-wrap
+										class="aspect-[4/3] overflow-hidden border border-hairline bg-surface lg:aspect-[4/5]"
+									>
+										<div
+											data-parallax="0.07"
+											data-parallax-target
+											class="h-full w-full"
+										>
+											<Image
+												src={service.image}
+												alt={service.imageAlt}
+												widths={[480, 800, 1100]}
+												sizes="(max-width: 1024px) 100vw, 48vw"
+												loading={index === 0 ? 'eager' : 'lazy'}
+												class="h-full w-full object-cover object-[50%_24%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+											/>
+										</div>
+									</div>
+									<figcaption class="type-caption mt-3 text-ink-muted">
+										{service.imageAlt}
+									</figcaption>
+								</figure>
+
+								<div class="min-w-0 lg:col-span-6">
+									<div class="flex items-center gap-4">
+										<span aria-hidden="true" class="type-step-number text-gold-text">
+											{String(index + 1).padStart(2, '0')}
+										</span>
+										<span class="type-eyebrow text-gold-text">{service.shortLabel}</span>
+									</div>
+
+									<h2 id={`title-${service.slug}`} class="type-section-title mt-3 mb-5 text-ink">
+										{service.name}
+									</h2>
+
+									<p class="type-lead text-ink-muted">{service.description}</p>
+
+									<div class="mt-6 border-l-2 border-gold-decorative bg-surface/65 py-3.5 pr-4 pl-5">
+										<p class="type-label text-gold-text">Ideal untuk</p>
+										<p class="type-body-sm mt-1 text-ink">
+											{service.idealFor}
+										</p>
+									</div>
+
+									<h3 class="type-label mt-8 mb-3 text-ink-muted">
+										Ruang lingkup pendampingan
+									</h3>
+
+									<ul class="m-0 list-none border-t border-hairline p-0">
+										{service.scopePoints.map((point, pointIdx) => (
+											<li class="type-body flex items-baseline gap-4 border-b border-hairline py-3.5 text-ink">
+												<span
+													aria-hidden="true"
+													class="font-display text-sm text-gold-text tabular-nums"
+												>
+													0{pointIdx + 1}
+												</span>
+												<span>{point}</span>
+											</li>
+										))}
+									</ul>
+
+									<div class="mt-8 flex flex-wrap items-center gap-6">
+										<WhatsAppCta
+											label={`Konsultasi ${service.name}`}
+											message={service.whatsappPrompt}
+											class="w-full sm:w-auto"
+										/>
+										<a
+											href={`/layanan/${service.slug}`}
+											class="type-link inline-flex min-h-[44px] items-center text-sm text-gold-text hover:text-ink"
+										>
+											Lihat rincian layanan &rarr;
+										</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</section>
+				);
+			})
+		}
+
+		<!-- Catatan Paket & Biaya -->
+		<section class="border-b border-hairline bg-paper">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="flex flex-col gap-3 py-8 sm:py-10 lg:flex-row lg:items-baseline lg:justify-between lg:gap-12">
+					<h2 class="type-small-title text-ink">Informasi paket dan estimasi biaya</h2>
+					<p class="type-body-sm max-w-[66ch] text-ink-muted">
+						Rincian paket, jumlah personel kru, estimasi biaya, serta cakupan layanan di luar{' '}
+						{site.city} dikonfirmasi langsung oleh tim saat konsultasi sesuai skala dan lokasi
+						acara Anda.
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Tabel Perbandingan Layanan -->
+		<section id="perbandingan" aria-labelledby="heading-perbandingan" class="border-b border-hairline bg-surface py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="mb-10 grid gap-6 lg:mb-12 lg:grid-cols-12 lg:items-end lg:gap-12">
+					<div class="lg:col-span-7">
+						<p class="type-eyebrow text-gold-text">Perbandingan layanan</p>
+						<h2 id="heading-perbandingan" class="type-section-title mt-3 text-ink">
+							Menentukan layanan yang paling tepat.
+						</h2>
+					</div>
+					<div class="lg:col-span-5">
+						<p class="type-body max-w-[48ch] text-ink-muted">
+							Bandingkan fokus kerja, kesiapan persiapan awal, serta tahapan pendampingan dari
+							masing-masing layanan.
+						</p>
+					</div>
+				</div>
+
+				<table
+					class="comparison-table w-full border-collapse"
+					aria-label="Perbandingan Wedding Planning dan Wedding Organizer"
+				>
+					<thead>
+						<tr>
+							<th scope="col">Aspek pendampingan</th>
+							<th scope="col">Wedding Planning</th>
+							<th scope="col">Wedding Organizer</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							serviceComparison.map((row) => (
+								<tr>
+									<th scope="row">{row.aspect}</th>
+									<td>
+										<span class="mobile-label" aria-hidden="true">
+											Wedding Planning
+										</span>
+										{row.planning}
+									</td>
+									<td>
+										<span class="mobile-label" aria-hidden="true">
+											Wedding Organizer
+										</span>
+										{row.organizer}
+									</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+
+				<p class="type-body-sm mt-8 text-ink-muted">
+					Masih mempertimbangkan keduanya? Anda dapat mendiskusikan kondisi persiapan saat ini
+					bersama tim kami sebelum memilih layanan.
+				</p>
+			</div>
+		</section>
+
+		<ConsultationBanner
+			eyebrow="Konsultasi layanan"
+			title="Mari petakan kebutuhan pernikahan Anda."
+			description="Ceritakan tahap persiapan Anda saat ini. Tim Margolang siap membantu menyarankan bentuk pendampingan yang paling sesuai."
+		/>
+	</main>
+
+	<Footer />
+</BaseLayout>
+
+<style>
+	.comparison-table {
+		table-layout: fixed;
+	}
+
+	.comparison-table th,
+	.comparison-table td {
+		text-align: left;
+		vertical-align: top;
+		padding: 1.5rem 1.5rem;
+		border-bottom: 1px solid var(--color-hairline);
+		font-size: 0.9375rem;
+		line-height: 1.65;
+	}
+
+	.comparison-table th:first-child {
+		padding-left: 0;
+		width: 28%;
+	}
+
+	.comparison-table thead th {
+		font-family: var(--font-display);
+		font-size: clamp(1.375rem, 1.15rem + 0.75vw, 1.625rem);
+		line-height: 1.3;
+		font-weight: var(--fw-regular);
+		border-top: 1px solid var(--color-hairline);
+		color: var(--color-ink);
+	}
+
+	.comparison-table thead th:first-child {
+		font-family: var(--font-body);
+		font-size: 0.8125rem;
+		font-weight: var(--fw-medium);
+		line-height: 1.5;
+		color: var(--color-gold-text);
+		vertical-align: middle;
+	}
+
+	.comparison-table tbody th {
+		font-family: var(--font-body);
+		font-weight: var(--fw-medium);
+		color: var(--color-ink);
+	}
+
+	.comparison-table tbody td {
+		color: var(--color-ink-muted);
+	}
+
+	.comparison-table .mobile-label {
+		display: none;
+	}
+
+	@media (max-width: 1050px) {
+		.comparison-table th,
+		.comparison-table td {
+			padding: 1.25rem 1rem;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.comparison-table,
+		.comparison-table tbody {
+			display: block;
+		}
+
+		.comparison-table thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.comparison-table tbody {
+			border-bottom: 1px solid var(--color-hairline);
+		}
+
+		.comparison-table tr {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			gap: 0 1.25rem;
+			border-top: 1px solid var(--color-hairline);
+			padding: 1.25rem 0;
+		}
+
+		.comparison-table th:first-child {
+			width: auto;
+		}
+
+		.comparison-table tbody th {
+			grid-column: 1 / -1;
+			padding: 0 0 0.875rem;
+			border: 0;
+			font-size: 0.9375rem;
+			color: var(--color-ink);
+		}
+
+		.comparison-table tbody td {
+			padding: 0;
+			border: 0;
+			font-size: 0.875rem;
+			overflow-wrap: anywhere;
+		}
+
+		.comparison-table .mobile-label {
+			display: block;
+			color: var(--color-gold-text);
+			font-size: 0.75rem;
+			font-weight: var(--fw-semibold);
+			margin-bottom: 0.375rem;
+		}
+	}
+
+	@media (max-width: 360px) {
+		.comparison-table tr {
+			gap: 0 0.75rem;
+		}
+
+		.comparison-table tbody td {
+			font-size: 0.8125rem;
+		}
+
+		.comparison-table .mobile-label {
+			font-size: 0.6875rem;
+		}
+	}
+</style>

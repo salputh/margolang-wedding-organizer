@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import type { PortfolioPhoto } from '../data/portfolio';
+
+interface Props {
+	photo: PortfolioPhoto;
+	isPreviewSlot?: boolean;
+	aspectClass?: string;
+	sizes?: string;
+	parallaxSpeed?: string;
+}
+
+const {
+	photo,
+	isPreviewSlot = true,
+	aspectClass = 'aspect-[4/3]',
+	sizes = '(max-width: 768px) 100vw, 33vw',
+	parallaxSpeed = '0.06',
+} = Astro.props;
+---
+
+{
+	photo.src ? (
+		<div
+			data-curtain
+			data-parallax-wrap
+			class:list={['relative overflow-hidden border border-hairline bg-surface', aspectClass]}
+		>
+			<div
+				data-parallax={parallaxSpeed}
+				data-parallax-target
+				class="h-full w-full"
+			>
+				<Image
+					src={photo.src}
+					alt={photo.alt}
+					widths={[480, 800, 1200]}
+					sizes={sizes}
+					loading="lazy"
+					class:list={[
+						'h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]',
+						photo.objectPosition ?? 'object-center',
+					]}
+				/>
+			</div>
+		</div>
+	) : (
+		<div
+			class:list={[
+				'relative flex flex-col items-center justify-center border border-hairline bg-surface p-6 text-center',
+				aspectClass,
+			]}
+		>
+			<p class="font-display text-sm font-normal text-ink">
+				{isPreviewSlot ? 'Slot pratinjau portofolio' : 'Dokumentasi acara'}
+			</p>
+			<p class="type-caption mt-1.5 max-w-[24ch] text-ink-muted">
+				{photo.caption}
+			</p>
+		</div>
+	)
+}

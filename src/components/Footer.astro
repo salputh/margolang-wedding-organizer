@@ -1,0 +1,154 @@
+---
+import { buildWhatsAppUrl, site } from '../data/site';
+import { services } from '../data/services';
+import BrandLockup from './BrandLockup.astro';
+
+const exploreLinks = [
+	{ label: 'Beranda', href: '/' },
+	{ label: 'Tentang Kami', href: '/tentang' },
+	{ label: 'Portofolio', href: '/portofolio' },
+	{ label: 'Galeri Dokumentasi', href: '/galeri' },
+	{ label: 'Cara Kerja & FAQ', href: '/faq' },
+	{ label: 'Kontak', href: '/kontak' },
+] as const;
+---
+
+<footer class="theme-dark border-t border-white/12 bg-ink-deep text-paper">
+	<div class="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-20 lg:px-8">
+		<div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+			<!-- Kolom 1: Identitas Brand -->
+			<div class="sm:col-span-2 lg:col-span-4">
+				<a href="/" class="inline-flex no-underline focus-visible:outline-gold">
+					<BrandLockup size="md" />
+				</a>
+				<p class="type-body-sm mt-5 max-w-[34ch] text-paper/80">
+					Pendampingan perencanaan dan koordinasi hari pernikahan di {site.city}, Sumatera Utara.
+				</p>
+				<p class="mt-4 font-display text-base leading-relaxed font-normal text-gold">
+					Dirancang dengan ketelitian, didampingi dengan ketenangan.
+				</p>
+			</div>
+
+			<!-- Kolom 2: Navigasi Halaman -->
+			<div class="lg:col-span-2 lg:col-start-6">
+				<h2 class="type-label text-gold">
+					Navigasi
+				</h2>
+				<ul class="type-nav mt-4 space-y-2.5 text-paper/85">
+					{
+						exploreLinks.map((item) => (
+							<li>
+								<a
+									href={item.href}
+									class="inline-flex min-h-[32px] items-center transition-colors hover:text-gold focus-visible:outline-gold"
+								>
+									{item.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<!-- Kolom 3: Layanan -->
+			<div class="lg:col-span-2">
+				<h2 class="type-label text-gold">
+					Layanan
+				</h2>
+				<ul class="type-nav mt-4 space-y-2.5 text-paper/85">
+					{
+						services.map((service) => (
+							<li>
+								<a
+									href={`/layanan/${service.slug}`}
+									class="inline-flex min-h-[32px] items-center transition-colors hover:text-gold focus-visible:outline-gold"
+								>
+									{service.name}
+								</a>
+							</li>
+						))
+					}
+					<li>
+						<a
+							href="/layanan#perbandingan"
+							class="inline-flex min-h-[32px] items-center transition-colors hover:text-gold focus-visible:outline-gold"
+						>
+							Perbandingan Layanan
+						</a>
+					</li>
+					<li>
+						<a
+							href="/#cara-kerja"
+							class="inline-flex min-h-[32px] items-center transition-colors hover:text-gold focus-visible:outline-gold"
+						>
+							Alur Persiapan
+						</a>
+					</li>
+				</ul>
+			</div>
+
+			<!-- Kolom 4: Kanal Resmi -->
+			<div class="sm:col-span-2 lg:col-span-3">
+				<h2 class="type-label text-gold">
+					Kanal Resmi
+				</h2>
+				<dl class="type-body-sm mt-4 space-y-4">
+					<div>
+						<dt class="type-caption text-paper/65">WhatsApp Konsultasi</dt>
+						<dd class="mt-0.5">
+							<a
+								href={buildWhatsAppUrl()}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-[32px] items-center font-medium text-paper underline decoration-gold/50 underline-offset-4 transition-colors hover:text-gold focus-visible:outline-gold"
+							>
+								{site.whatsappDisplay}
+							</a>
+						</dd>
+					</div>
+					<div>
+						<dt class="type-caption text-paper/65">Instagram</dt>
+						<dd class="mt-0.5">
+							<a
+								href={site.instagramUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-[32px] items-center text-paper transition-colors hover:text-gold focus-visible:outline-gold"
+							>
+								{site.instagramHandle}
+							</a>
+						</dd>
+					</div>
+					<div>
+						<dt class="type-caption text-paper/65">Profil &amp; Ulasan</dt>
+						<dd class="mt-0.5">
+							<a
+								href={site.reviewsUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+								class="inline-flex min-h-[32px] items-center gap-1.5 text-gold underline decoration-gold/50 underline-offset-4 transition-colors hover:text-paper focus-visible:outline-gold"
+							>
+								<span>Google Maps {site.name}</span>
+								<span aria-hidden="true">&#8599;</span>
+							</a>
+						</dd>
+					</div>
+					{
+						site.office?.address && (
+							<div>
+								<dt class="type-caption text-paper/65">Kantor</dt>
+								<dd class="mt-0.5 text-paper/80">{site.office.address}</dd>
+							</div>
+						)
+					}
+				</dl>
+			</div>
+		</div>
+
+		<!-- Garis bawah -->
+		<div class="type-caption mt-16 flex flex-col justify-between gap-3 border-t border-white/12 pt-8 text-paper/65 sm:flex-row sm:items-center">
+			<p class="m-0">&copy; 2026 {site.name}. Hak cipta dilindungi.</p>
+			<p class="m-0">Wedding Planner &amp; Organizer &middot; {site.city}, Sumatera Utara</p>
+		</div>
+	</div>
+</footer>

@@ -1,0 +1,180 @@
+---
+import '@fontsource-variable/inter';
+import { getImage } from 'astro:assets';
+import heroLandscapeImg from '../assets/hero-adat-jawa-landscape.webp';
+import { site } from '../data/site';
+import '../styles/global.css';
+import '../styles/typography.css';
+
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const {
+	title = `${site.name} — ${site.tagline}`,
+	description = site.description,
+} = Astro.props;
+
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const ogImage = await getImage({ src: heroLandscapeImg, width: 1200, format: 'webp' });
+const ogImageUrl = Astro.site ? new URL(ogImage.src, Astro.site).toString() : ogImage.src;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+		<meta property="og:type" content="website" />
+		<meta property="og:locale" content="id_ID" />
+		<meta property="og:site_name" content={site.name} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImageUrl} />
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+		<script is:inline>
+			if (
+				typeof window !== 'undefined' &&
+				window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+			) {
+				document.documentElement.classList.add('js-motion');
+			}
+		</script>
+	</head>
+	<body>
+		<!-- Pita progres baca di puncak layar -->
+		<div
+			aria-hidden="true"
+			class="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-gold transition-transform duration-150 ease-out"
+			data-scroll-progress
+		></div>
+
+		<a
+			href="#konten-utama"
+			class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:px-4 focus:py-2.5 focus:text-sm focus:font-medium focus:text-white"
+		>
+			Lewati ke konten utama
+		</a>
+		<slot />
+
+		<script>
+			const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+
+			if (prefersMotion) {
+				// 1. Auto-assign reveal choreography pada elemen editorial utama bila belum memiliki atribut
+				const autoTargets = document.querySelectorAll<HTMLElement>(
+					'main section h1, main section h2, main section .type-lead, main section article, main section figure, main section dl > div, main section aside'
+				);
+
+				autoTargets.forEach((el) => {
+					if (!el.hasAttribute('data-reveal') && !el.closest('[data-no-auto-reveal]')) {
+						el.setAttribute('data-reveal', 'up');
+						const parent = el.parentElement;
+						if (parent) {
+							const siblings = Array.from(parent.children).filter(
+								(child) => child.tagName === el.tagName
+							);
+							const idx = siblings.indexOf(el);
+							if (idx > 0 && idx < 6) {
+								el.style.setProperty('--reveal-delay', `${idx * 90}ms`);
+							}
+						}
+					}
+				});
+
+				// 2. IntersectionObserver untuk Scroll Reveal & Image Curtain
+				const revealElements = document.querySelectorAll<HTMLElement>(
+					'[data-reveal], [data-curtain]'
+				);
+
+				const revealObserver = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add('is-revealed');
+								revealObserver.unobserve(entry.target);
+							}
+						});
+					},
+					{
+						threshold: 0.12,
+						rootMargin: '0px 0px -48px 0px',
+					}
+				);
+
+				revealElements.forEach((el) => revealObserver.observe(el));
+
+				// 3. 60fps Scroll Progress & Multi-layer Parallax Engine
+				const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+				const parallaxNodes = document.querySelectorAll<HTMLElement>('[data-parallax]');
+				const heroContent = document.querySelector<HTMLElement>('[data-hero-content]');
+
+				let ticking = false;
+
+				const updateOnScroll = () => {
+					const scrollY = window.scrollY;
+					const viewportH = window.innerHeight;
+					const docHeight = document.documentElement.scrollHeight - viewportH;
+
+					// Update top reading progress bar
+					if (progressBar && docHeight > 0) {
+						const ratio = Math.min(1, Math.max(0, scrollY / docHeight));
+						progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+					}
+
+					// Update hero content subtle float & fade on scroll
+					if (heroContent && scrollY < viewportH * 1.1) {
+						const heroProgress = Math.min(1, Math.max(0, scrollY / (viewportH * 0.85)));
+						const driftY = scrollY * 0.22;
+						const opacity = 1 - heroProgress * 0.65;
+						heroContent.style.transform = `translate3d(0, ${driftY.toFixed(1)}px, 0)`;
+						heroContent.style.opacity = opacity.toFixed(3);
+					}
+
+					// Update parallax targets
+					parallaxNodes.forEach((node) => {
+						const speed = parseFloat(node.dataset.parallax || '0.12');
+						const rect = node.getBoundingClientRect();
+
+						if (rect.bottom >= -100 && rect.top <= viewportH + 100) {
+							if (node.hasAttribute('data-hero-parallax')) {
+								// Hero background parallax anchored from top
+								const yOffset = scrollY * speed;
+								node.style.transform = `translate3d(0, ${yOffset.toFixed(1)}px, 0) scale(1.08)`;
+							} else {
+								// Viewport-centered window parallax for editorial photos
+								const centerOffset = rect.top + rect.height / 2 - viewportH / 2;
+								const yOffset = -centerOffset * speed;
+								const clamped = Math.max(-36, Math.min(36, yOffset));
+								node.style.setProperty('--parallax-y', `${clamped.toFixed(1)}px`);
+							}
+						}
+					});
+
+					ticking = false;
+				};
+
+				window.addEventListener(
+					'scroll',
+					() => {
+						if (!ticking) {
+							window.requestAnimationFrame(updateOnScroll);
+							ticking = true;
+						}
+					},
+					{ passive: true }
+				);
+
+				updateOnScroll();
+			}
+		</script>
+	</body>
+</html>

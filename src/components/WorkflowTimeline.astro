@@ -1,0 +1,215 @@
+---
+import type { WorkflowStep } from '../data/site';
+
+interface Props {
+	steps: readonly WorkflowStep[];
+	sectionId?: string;
+	headingId: string;
+	eyebrow?: string;
+	title?: string;
+	description?: string;
+}
+
+const {
+	steps,
+	sectionId,
+	headingId,
+	eyebrow = 'Alur persiapan',
+	title = 'Lima tahapan menuju hari pernikahan Anda.',
+	description = 'Dari percakapan pertama hingga penutupan acara, setiap langkah dirancang agar Anda dan keluarga tetap tenang.',
+} = Astro.props;
+---
+
+<section
+	id={sectionId}
+	aria-labelledby={headingId}
+	data-hold-scroll-section
+	class=" relative border-b border-hairline bg-paper"
+>
+	<div
+		data-hold-scroll-track
+		class="py-16 sm:py-24 lg:min-h-[225vh] lg:py-0"
+	>
+		<div class="lg:sticky lg:top-16 lg:flex lg:min-h-[calc(100vh-4rem)] lg:flex-col lg:justify-center lg:py-14">
+			<div class="mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+					<div class="lg:col-span-7">
+						<div class="flex flex-wrap items-center gap-3">
+							<p class="type-eyebrow text-gold-text">
+								{eyebrow}
+							</p>
+							<span
+								data-hold-badge
+								class="type-caption hidden border border-hairline bg-surface px-2.5 py-0.5 text-gold-text tabular-nums lg:inline-flex"
+							>
+								Tahap 01 / 0{steps.length}
+							</span>
+						</div>
+						<h2
+							id={headingId}
+							class="type-section-title mt-3 text-ink lg:max-w-[18ch]"
+						>
+							{title}
+						</h2>
+					</div>
+					<div class="lg:col-span-5">
+						<p class="type-body max-w-[48ch] text-ink-muted">
+							{description}
+						</p>
+					</div>
+				</div>
+
+				<!-- Garis progres interaktif Hold-Scroll -->
+				<div
+					aria-hidden="true"
+					class="relative mt-10 h-[2px] w-full overflow-hidden bg-hairline lg:mt-12"
+				>
+					<div
+						data-hold-progress
+						class="h-full w-full origin-left scale-x-[0.2] bg-gold-text transition-transform duration-150 ease-out"
+					></div>
+				</div>
+
+				<ol
+					data-no-auto-reveal
+					class="m-0 mt-6 list-none divide-y divide-hairline p-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:divide-y-0 lg:mt-8 lg:grid-cols-5 lg:gap-5"
+				>
+					{
+						steps.map((item, index) => (
+							<li
+								data-hold-step={index}
+								data-active={index === 0 ? 'true' : 'false'}
+								class="workflow-stage-card group relative cursor-pointer border border-transparent p-5 transition-all sm:border-hairline lg:p-6"
+							>
+								<span
+									aria-hidden="true"
+									class="absolute inset-x-0 top-0 h-[2px] origin-left scale-x-0 bg-gold-text transition-transform duration-500 group-data-[active=true]:scale-x-100"
+								></span>
+
+								<div class="flex items-center justify-between gap-2">
+									<span class="type-step-number block text-gold-text transition-transform duration-300 group-data-[active=true]:scale-105">
+										{item.step}
+									</span>
+									<span
+										aria-hidden="true"
+										class="h-2 w-2 rounded-full border border-gold-text transition-colors duration-300 group-data-[active=true]:bg-gold-text"
+									></span>
+								</div>
+
+								<h3 class="type-small-title mt-5 text-ink">
+									{item.title}
+								</h3>
+								<p class="type-body-sm mt-2.5 text-ink-muted">
+									{item.description}
+								</p>
+							</li>
+						))
+					}
+				</ol>
+
+				<!-- Panel fokus narasi tahap aktif pada layar desktop -->
+				<div
+					data-hold-caption-bar
+					class="mt-6 hidden items-center justify-between border-t border-hairline pt-4 text-ink-muted lg:flex"
+				>
+					<p class="type-caption m-0">
+						Gulir perlahan untuk menelusuri setiap tahapan, atau klik langsung kartu tahapan di atas.
+					</p>
+					<p
+						data-hold-active-label
+						class="type-body-sm m-0 font-medium text-ink"
+					>
+						01 &middot; {steps[0]?.title}
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<script>
+	const prefersMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+	const sections = document.querySelectorAll<HTMLElement>('[data-hold-scroll-section]');
+
+	sections.forEach((section) => {
+		const track = section.querySelector<HTMLElement>('[data-hold-scroll-track]');
+		const progressEl = section.querySelector<HTMLElement>('[data-hold-progress]');
+		const badgeEl = section.querySelector<HTMLElement>('[data-hold-badge]');
+		const activeLabelEl = section.querySelector<HTMLElement>('[data-hold-active-label]');
+		const cards = Array.from(section.querySelectorAll<HTMLElement>('[data-hold-step]'));
+
+		if (!track || cards.length === 0) return;
+
+		if (!prefersMotion) {
+			track.classList.remove('lg:min-h-[225vh]');
+			cards.forEach((c) => c.removeAttribute('data-active'));
+			return;
+		}
+
+		const total = cards.length;
+
+		const setActiveStep = (activeIndex: number, progressRatio: number) => {
+			cards.forEach((card, idx) => {
+				card.setAttribute('data-active', idx === activeIndex ? 'true' : 'false');
+			});
+
+			if (progressEl) {
+				const clamped = Math.max(1 / total, Math.min(1, progressRatio));
+				progressEl.style.transform = `scaleX(${clamped.toFixed(3)})`;
+			}
+
+			const stepNum = String(activeIndex + 1).padStart(2, '0');
+			const titleText = cards[activeIndex]?.querySelector('h3')?.textContent?.trim() ?? '';
+
+			if (badgeEl) {
+				badgeEl.textContent = `Tahap ${stepNum} / 0${total}`;
+			}
+			if (activeLabelEl && titleText) {
+				activeLabelEl.textContent = `${stepNum} · ${titleText}`;
+			}
+		};
+
+		const onScroll = () => {
+			const rect = track.getBoundingClientRect();
+			const viewportH = window.innerHeight;
+			const scrollableDistance = rect.height - viewportH;
+
+			if (scrollableDistance <= 20) {
+				// Mode mobile/tablet: hitung progres dari posisi section di layar
+				const raw = (viewportH * 0.65 - rect.top) / Math.max(1, rect.height * 0.85);
+				const ratio = Math.max(0, Math.min(1, raw));
+				const idx = Math.min(total - 1, Math.max(0, Math.floor(ratio * total)));
+				setActiveStep(idx, (idx + 1) / total);
+				return;
+			}
+
+			// Mode Desktop Hold-Scroll
+			const scrolled = -rect.top;
+			const ratio = Math.max(0, Math.min(1, scrolled / scrollableDistance));
+			const activeIndex = Math.min(total - 1, Math.max(0, Math.floor(ratio * total * 0.999)));
+			const visualRatio = Math.max(1 / total, ratio);
+			setActiveStep(activeIndex, visualRatio);
+		};
+
+		// Klik kartu untuk melompat ke tahapan tersebut
+		cards.forEach((card, idx) => {
+			card.addEventListener('click', () => {
+				const rect = track.getBoundingClientRect();
+				const viewportH = window.innerHeight;
+				const scrollableDistance = rect.height - viewportH;
+
+				if (scrollableDistance > 20) {
+					const targetY =
+						window.scrollY + rect.top + (scrollableDistance * (idx + 0.25)) / total;
+					window.scrollTo({ top: targetY, behavior: 'smooth' });
+				} else {
+					setActiveStep(idx, (idx + 1) / total);
+				}
+			});
+		});
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll, { passive: true });
+		onScroll();
+	});
+</script>

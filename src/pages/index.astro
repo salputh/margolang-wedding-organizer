@@ -1,0 +1,350 @@
+---
+import { Image } from 'astro:assets';
+import aboutHighlightImg from '../assets/tim-margolang-acara.webp';
+import ConsultationBanner from '../components/ConsultationBanner.astro';
+import FaqAccordion from '../components/FaqAccordion.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import PillarsStrip from '../components/PillarsStrip.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WorkflowTimeline from '../components/WorkflowTimeline.astro';
+import { faqItems } from '../data/faq';
+import { portfolioItems } from '../data/portfolio';
+import { services } from '../data/services';
+import { buildWhatsAppUrl, site } from '../data/site';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const featuredFaqs = faqItems.slice(0, 3);
+---
+
+<BaseLayout>
+	<div class="relative">
+		<Header overlay={true} />
+		<Hero />
+	</div>
+
+	<main id="konten-utama">
+		<!-- Empat pilar pendampingan -->
+		<PillarsStrip pillars={site.pillars} />
+
+		<!-- Portofolio Pilihan -->
+		<section
+			id="portofolio"
+			aria-labelledby="heading-portofolio"
+			class="border-b border-hairline bg-paper py-16 sm:py-24"
+		>
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+					<SectionHeading
+						eyebrow="Portofolio pilihan"
+						headingId="heading-portofolio"
+						title="Rangkaian acara yang kami dampingi."
+						description="Tiga format rangkaian pernikahan — Adat, Indoor, dan Outdoor — beserta gambaran peran koordinasi tim di lapangan."
+					/>
+					<div class="flex flex-wrap items-center gap-3">
+						<a
+							href="/portofolio"
+							class="btn-luxury type-button inline-flex min-h-[44px] items-center rounded-none border border-ink bg-ink px-5 py-2.5 text-paper hover:border-accent-hover hover:bg-accent-hover"
+						>
+							Semua portofolio
+						</a>
+						<a
+							href="/galeri"
+							class="btn-luxury type-button inline-flex min-h-[44px] items-center rounded-none border border-hairline bg-paper px-5 py-2.5 text-ink hover:border-ink hover:bg-surface"
+						>
+							Lihat galeri
+						</a>
+					</div>
+				</div>
+
+				<div class="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-3 lg:mt-14">
+					{
+						portfolioItems.map((item, index) => (
+							<PortfolioCard item={item} index={index} />
+						))
+					}
+				</div>
+			</div>
+		</section>
+
+		<!-- Layanan Inti (Editorial gelap berproporsi asimetris) -->
+		<section
+			id="layanan"
+			aria-labelledby="heading-layanan"
+			class="theme-dark bg-ink py-20 text-paper sm:py-28"
+		>
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+					<div class="lg:col-span-7">
+						<p class="type-eyebrow text-gold">
+							Layanan kami
+						</p>
+						<h2
+							id="heading-layanan"
+							class="type-section-title mt-3 text-paper lg:max-w-[18ch]"
+						>
+							Pendampingan sesuai tahap persiapan Anda.
+						</h2>
+					</div>
+					<div class="lg:col-span-5">
+						<p class="type-lead max-w-[48ch] text-paper/80">
+							Pilih pendampingan menyeluruh sejak pemetaan konsep awal, atau fokuskan pada
+							penyelarasan teknis dan eksekusi di hari pernikahan.
+						</p>
+					</div>
+				</div>
+
+				<div class="mt-14 grid border-t border-white/15 md:grid-cols-2 md:divide-x md:divide-white/15 lg:mt-16">
+					{
+						services.map((service, index) => (
+							<article
+								class:list={[
+									'flex flex-col justify-between py-10 md:py-12',
+									index === 0
+										? 'border-b border-white/15 md:border-b-0 md:pr-10 lg:pr-14'
+										: 'md:pl-10 lg:pl-14',
+								]}
+							>
+								<div>
+									<div class="flex items-baseline justify-between gap-4">
+										<p class="type-eyebrow text-gold">
+											{service.shortLabel}
+										</p>
+										<span
+											aria-hidden="true"
+											class="type-step-number text-gold"
+										>
+											{String(index + 1).padStart(2, '0')}
+										</span>
+									</div>
+
+									<h3 class="type-subsection-title mt-4 text-paper">
+										{service.name}
+									</h3>
+									<p class="type-body mt-3 max-w-[52ch] text-paper/80">
+										{service.description}
+									</p>
+
+									<ul class="type-body-sm mt-7 divide-y divide-white/10 border-y border-white/10 text-paper/85">
+										{service.scopePoints.map((point) => (
+											<li class="flex items-start gap-3 py-3">
+												<span
+													aria-hidden="true"
+													class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-gold"
+												></span>
+												<span>{point}</span>
+											</li>
+										))}
+									</ul>
+								</div>
+
+								<div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+									<a
+										href={`/layanan/${service.slug}`}
+										class="type-nav group inline-flex min-h-[44px] items-center gap-2 text-gold underline decoration-gold/60 underline-offset-4 transition-colors hover:text-paper focus-visible:outline-gold"
+									>
+										<span>Pelajari {service.name}</span>
+										<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+									</a>
+
+									<a
+										href={buildWhatsAppUrl(service.whatsappPrompt)}
+										target="_blank"
+										rel="noopener noreferrer"
+										class="type-caption inline-flex min-h-[44px] items-center gap-1.5 text-paper/75 transition-colors hover:text-gold focus-visible:outline-gold"
+									>
+										<span>Tanya via WhatsApp</span>
+										<span aria-hidden="true">&#8599;</span>
+									</a>
+								</div>
+							</article>
+						))
+					}
+				</div>
+
+				<div class="flex flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+					<div>
+						<h3 class="type-small-title text-paper">
+							Belum yakin layanan mana yang paling relevan?
+						</h3>
+						<p class="type-body-sm mt-1 text-paper/75">
+							Anda dapat{' '}
+							<a href="/layanan#perbandingan" class="text-gold underline underline-offset-4 hover:text-paper">
+								membandingkan cakupan kedua layanan
+							</a>{' '}
+							atau langsung berdiskusi dengan tim kami.
+						</p>
+					</div>
+
+					<a
+						href={buildWhatsAppUrl()}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="btn-luxury type-button inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2.5 rounded-none bg-gold px-7 py-3.5 text-ink-deep hover:bg-paper focus-visible:outline-gold"
+					>
+						<span>Konsultasi gratis</span>
+						<span aria-hidden="true">&#8599;</span>
+					</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Cara Kerja (Alur berurutan 5 langkah dengan efek Hold-Scroll interaktif) -->
+		<WorkflowTimeline
+			steps={site.workflowSteps}
+			sectionId="cara-kerja"
+			headingId="heading-cara-kerja"
+		/>
+
+		<!-- Tentang & Ulasan Google Maps -->
+		<section
+			id="tentang"
+			aria-labelledby="heading-tentang"
+			class="border-b border-hairline bg-surface py-16 sm:py-24"
+		>
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+					<div class="lg:col-span-6">
+						<figure class="group m-0">
+							<div
+								data-curtain
+								data-parallax-wrap
+								class="aspect-[5/4] overflow-hidden border border-hairline bg-ink-deep"
+							>
+								<div
+									data-parallax="0.07"
+									data-parallax-target
+									class="h-full w-full"
+								>
+									<Image
+										src={aboutHighlightImg}
+										alt="Tim Margolang Organizer mendampingi pasangan pengantin di pelaminan acara pernikahan"
+										widths={[480, 800, 1100]}
+										sizes="(max-width: 1024px) 100vw, 50vw"
+										loading="lazy"
+										class="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+									/>
+								</div>
+							</div>
+							<figcaption class="type-caption mt-3 flex items-center justify-between gap-4 text-ink-muted">
+								<span>Tim koordinator {site.name} saat mengawal resepsi</span>
+								<span>{site.city}</span>
+							</figcaption>
+						</figure>
+					</div>
+
+					<div class="lg:col-span-6">
+						<p class="type-eyebrow text-gold-text">
+							Tentang Margolang
+						</p>
+						<h2
+							id="heading-tentang"
+							class="type-section-title mt-3 text-ink"
+						>
+							Hadir mendampingi keluarga di setiap tahapan acara.
+						</h2>
+
+						<p class="type-lead mt-5 max-w-[54ch] text-ink-muted">
+							Kami hadir untuk menyusun persiapan yang terarah, menyelaraskan komunikasi antar
+							vendor, dan memastikan Anda beserta keluarga dapat menikmati hari pernikahan dengan
+							tenang.
+						</p>
+
+						<div class="mt-7">
+							<a
+								href="/tentang"
+								class="type-nav group inline-flex min-h-[44px] items-center gap-2 text-gold-text underline decoration-gold-text/50 underline-offset-4 transition-colors hover:text-ink"
+							>
+								<span>Mengenal tim &amp; cara kerja kami</span>
+								<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+							</a>
+						</div>
+
+						<aside
+							id="ulasan"
+							aria-labelledby="heading-ulasan"
+							class="mt-10 border-t border-hairline pt-8"
+						>
+							<p class="type-eyebrow text-gold-text">Ulasan &amp; reputasi</p>
+							<h3 id="heading-ulasan" class="type-small-title mt-2 text-ink">
+								Catatan pengalaman klien di Google Maps
+							</h3>
+							{
+								site.rating ? (
+									<p class="type-body-sm mt-2 max-w-[50ch] text-ink-muted">
+										Penilaian {site.rating.value} / 5 dari {site.rating.count} ulasan
+										(diperiksa {site.rating.checkedOn}).
+									</p>
+								) : (
+									<p class="type-body-sm mt-2 max-w-[50ch] text-ink-muted">
+										Tinjau profil bisnis resmi beserta cerita dari pasangan dan keluarga yang
+										telah kami dampingi melalui Google Maps.
+									</p>
+								)
+							}
+							<div class="mt-4">
+								<a
+									href={site.reviewsUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="type-nav inline-flex min-h-[36px] items-center gap-1.5 text-ink underline decoration-ink/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+								>
+									<span>Lihat ulasan di Google Maps</span>
+									<span aria-hidden="true">&#8599;</span>
+								</a>
+							</div>
+						</aside>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Ringkasan FAQ (Split 12-kolom editorial) -->
+		<section
+			aria-labelledby="heading-faq-ringkas"
+			class="border-b border-hairline bg-paper py-16 sm:py-24"
+		>
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+					<div class="lg:col-span-5">
+						<p class="type-eyebrow text-gold-text">
+							Pertanyaan umum
+						</p>
+						<h2
+							id="heading-faq-ringkas"
+							class="type-section-title mt-3 text-ink"
+						>
+							Hal yang sering ditanyakan sebelum memulai.
+						</h2>
+						<p class="type-body mt-4 max-w-[44ch] text-ink-muted">
+							Penjelasan singkat seputar cara memulai konsultasi, kesiapan tanggal acara, dan
+							perbedaan layanan pendampingan kami.
+						</p>
+						<div class="mt-7">
+							<a
+								href="/faq"
+								class="type-nav group inline-flex min-h-[44px] items-center gap-2 text-gold-text underline decoration-gold-text/50 underline-offset-4 transition-colors hover:text-ink"
+							>
+								<span>Lihat seluruh pertanyaan &amp; alur kerja</span>
+								<span aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+							</a>
+						</div>
+					</div>
+
+					<div class="lg:col-span-7">
+						<FaqAccordion items={featuredFaqs} />
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Kontak & Konsultasi -->
+		<div id="kontak">
+			<ConsultationBanner />
+		</div>
+	</main>
+
+	<Footer />
+</BaseLayout>

@@ -1,0 +1,253 @@
+---
+import ConsultationBanner from '../../components/ConsultationBanner.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import PageBanner from '../../components/PageBanner.astro';
+import PhotoFrame from '../../components/PhotoFrame.astro';
+import WhatsAppCta from '../../components/WhatsAppCta.astro';
+import { portfolioItems, type PortfolioItem } from '../../data/portfolio';
+import { site } from '../../data/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+	return portfolioItems.map((item) => ({
+		params: { slug: item.slug },
+		props: { item },
+	}));
+}
+
+interface Props {
+	item: PortfolioItem;
+}
+
+const { item } = Astro.props;
+const otherItems = portfolioItems.filter((entry) => entry.slug !== item.slug);
+const customMessage = [
+	`Halo Margolang Organizer, saya tertarik berdiskusi mengenai konsep ${item.title}.`,
+	'',
+	'Gambaran awal (opsional):',
+	'- Tanggal acara:',
+	'- Lokasi atau venue:',
+	'- Estimasi jumlah tamu:',
+].join('\n');
+---
+
+<BaseLayout
+	title={`${item.title} — Portofolio ${site.name}`}
+	description={item.summary}
+>
+	<Header />
+
+	<main id="konten-utama">
+		<PageBanner
+			eyebrow={`Portofolio · Konsep ${item.category}`}
+			title={item.title}
+			subtitle={item.summary}
+			breadcrumbs={[
+				{ label: 'Beranda', href: '/' },
+				{ label: 'Portofolio', href: '/portofolio' },
+				{ label: item.title },
+			]}
+		/>
+
+		<section class="border-b border-hairline bg-paper py-16 sm:py-24">
+			<div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+				<div class="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
+					<!-- Kolom Dokumentasi & Narasi Koordinasi -->
+					<div class="space-y-12 lg:col-span-8">
+						<figure class="m-0">
+							<PhotoFrame
+								photo={item.coverPhoto}
+								isPreviewSlot={item.isPreviewSlot}
+								aspectClass="aspect-[16/10]"
+								sizes="(max-width: 1024px) 100vw, 66vw"
+							/>
+							<figcaption class="type-caption mt-3 text-ink-muted">
+								{item.coverPhoto.caption}
+							</figcaption>
+						</figure>
+
+						<div class="border-t border-hairline pt-10">
+							<p class="type-eyebrow text-gold-text">Pendampingan lapangan</p>
+							<h2 class="type-subsection-title mt-2.5 text-ink">
+								Peran &amp; struktur koordinasi
+							</h2>
+							<p class="type-lead mt-4 max-w-[60ch] text-ink-muted">
+								{item.roleDescription}
+							</p>
+							{
+								item.isPreviewSlot && (
+									<div class="mt-7 border-l-2 border-gold-decorative bg-surface/75 py-4 pr-5 pl-6">
+										<p class="type-label text-gold-text">Catatan publikasi</p>
+										<p class="type-body-sm mt-1 text-ink-muted">
+											{item.previewNote}
+										</p>
+									</div>
+								)
+							}
+						</div>
+
+						{
+							item.galleryPhotos.length > 0 ? (
+								<div class="border-t border-hairline pt-10">
+									<div class="flex flex-wrap items-baseline justify-between gap-4">
+										<div>
+											<p class="type-eyebrow text-gold-text">Rangkaian visual</p>
+											<h2 class="type-subsection-title mt-2.5 text-ink">
+												Dokumentasi acara terkait
+											</h2>
+										</div>
+										<a
+											href="/galeri"
+											class="type-link inline-flex min-h-[36px] items-center text-sm"
+										>
+											Lihat di galeri utama &rarr;
+										</a>
+									</div>
+
+									<div class="mt-8 grid gap-x-8 gap-y-10 sm:grid-cols-2">
+										{item.galleryPhotos.map((photo, index) => (
+											<figure class="group m-0 flex flex-col">
+												<PhotoFrame
+													photo={photo}
+													isPreviewSlot={item.isPreviewSlot}
+													aspectClass="aspect-[4/3]"
+													sizes="(max-width: 640px) 100vw, 33vw"
+												/>
+												<figcaption class="mt-3 flex items-baseline justify-between gap-3">
+													<span class="type-body-sm text-ink-muted">
+														{photo.caption}
+													</span>
+													<span
+														aria-hidden="true"
+														class="type-caption shrink-0 text-ink-muted tabular-nums"
+													>
+														0{index + 2}
+													</span>
+												</figcaption>
+											</figure>
+										))}
+									</div>
+								</div>
+							) : (
+								<div class="flex flex-wrap items-center justify-between gap-4 border-t border-hairline pt-8">
+									<p class="type-body-sm text-ink-muted">
+										Lihat dokumentasi acara lainnya dari konsep Adat, Indoor, dan Outdoor di galeri.
+									</p>
+									<a
+										href="/galeri"
+										class="type-button inline-flex min-h-[44px] items-center rounded-none border border-hairline bg-paper px-5 py-2.5 text-ink transition-colors hover:border-ink hover:bg-surface"
+									>
+										Buka galeri
+									</a>
+								</div>
+							)
+						}
+					</div>
+
+					<!-- Sidebar Spesifikasi Acara -->
+					<aside class="space-y-8 lg:sticky lg:top-28 lg:col-span-4">
+						<div class="border border-hairline bg-surface p-7 sm:p-8">
+							<p class="type-eyebrow text-gold-text">Lembar informasi</p>
+							<h2 class="type-small-title mt-2 text-ink">Ringkasan acara</h2>
+
+							<dl class="type-body-sm mt-5 divide-y divide-hairline border-y border-hairline">
+								<div class="py-3.5">
+									<dt class="type-caption text-ink-muted">Format acara</dt>
+									<dd class="mt-1 font-medium text-ink">{item.category}</dd>
+								</div>
+								<div class="py-3.5">
+									<dt class="type-caption text-ink-muted">Status dokumentasi</dt>
+									<dd class="mt-1 font-medium text-ink">
+										{item.isPreviewSlot ? 'Pratinjau portofolio' : 'Terkonfirmasi'}
+									</dd>
+								</div>
+								{
+									item.venue && (
+										<div class="py-3.5">
+											<dt class="type-caption text-ink-muted">Lokasi / Venue</dt>
+											<dd class="mt-1 font-medium text-ink">{item.venue}</dd>
+										</div>
+									)
+								}
+								{
+									item.couple && (
+										<div class="py-3.5">
+											<dt class="type-caption text-ink-muted">Pasangan</dt>
+											<dd class="mt-1 font-medium text-ink">{item.couple}</dd>
+										</div>
+									)
+								}
+								{
+									item.year && (
+										<div class="py-3.5">
+											<dt class="type-caption text-ink-muted">Tahun</dt>
+											<dd class="mt-1 font-medium text-ink">{item.year}</dd>
+										</div>
+									)
+								}
+								{
+									item.credit && (
+										<div class="py-3.5">
+											<dt class="type-caption text-ink-muted">Kredit fotografi</dt>
+											<dd class="mt-1 font-medium text-ink">{item.credit}</dd>
+										</div>
+									)
+								}
+							</dl>
+
+							<div class="mt-6 flex flex-col gap-3">
+								<WhatsAppCta
+									label="Konsultasi konsep serupa"
+									message={customMessage}
+									class="w-full"
+								/>
+								<a
+									href={item.sourceUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="type-button inline-flex min-h-[46px] items-center justify-center gap-2 rounded-none border border-hairline bg-paper px-4 py-2.5 text-ink transition-colors hover:border-ink"
+								>
+									<span>Lihat unggahan Instagram</span>
+									<span aria-hidden="true">&#8599;</span>
+								</a>
+							</div>
+						</div>
+
+						<div class="border border-hairline bg-paper p-7 sm:p-8">
+							<p class="type-eyebrow text-gold-text">Eksplorasi konsep</p>
+							<h2 class="type-small-title mt-2 text-ink">Rangkaian acara lainnya</h2>
+							<ul class="m-0 mt-4 list-none divide-y divide-hairline border-t border-hairline p-0">
+								{
+									otherItems.map((other) => (
+										<li class="py-4 last:pb-0">
+											<a
+												href={`/portofolio/${other.slug}`}
+												class="group flex items-baseline justify-between gap-3 no-underline"
+											>
+												<span class="font-display text-lg font-normal text-ink transition-colors group-hover:text-accent">
+													{other.title}
+												</span>
+												<span
+													aria-hidden="true"
+													class="text-gold-text transition-transform group-hover:translate-x-1"
+												>
+													&rarr;
+												</span>
+											</a>
+											<p class="type-caption mt-1 text-ink-muted">Konsep {other.category}</p>
+										</li>
+									))
+								}
+							</ul>
+						</div>
+					</aside>
+				</div>
+			</div>
+		</section>
+
+		<ConsultationBanner message={customMessage} />
+	</main>
+
+	<Footer />
+</BaseLayout>
